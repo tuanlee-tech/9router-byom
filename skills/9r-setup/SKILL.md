@@ -86,7 +86,7 @@ curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | b
 irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex
 ```
 
-Confirm the gateway answers on `http://127.0.0.1:24180/healthz` before continuing (on Windows, ensure `agy-byom serve` is running detached in the background if the installer's process exited).
+Confirm the gateway answers on `http://127.0.0.1:24180/healthz` before continuing (on Windows, processes spawned from inside Antigravity belong to its Job Object and die on restart — register a user-level Scheduled Task `agy-byom-gateway` running `agy-byom.exe serve` so it survives Antigravity restarts, just like `systemd --user` on Ubuntu).
 
 ### Step 5 - Provider, routing, OpenCode (auto)
 
