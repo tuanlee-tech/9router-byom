@@ -33,7 +33,6 @@ DEFAULT_OC_SUGGESTED_MODELS = [
     "deepseek-v4.1-flash-free",
     "iceman-free",
     "beam-free",
-    "flint-40b-free",
     "nemotron-3.5-super-vl-free",
     "nemotron-3.5-lightning-free",
     "hy4-flash-free",
@@ -56,31 +55,22 @@ def to_live_id(combo_id):
 
 FAKE_CLAUDE = ["claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-5", "claude-4-5-haiku"]
 
-# Default OpenCode-Free-only combo chains for zero-API-key-first setup
+# Default OpenCode-Free-only combo chains for zero-API-key-first setup (Top 3 green models per combo)
 DEFAULT_OC_COMBOS = {
     "vibe-architect": [
         "oc/nemotron-3.5-super-vl-free",
         "oc/deepseek-v4.1-flash-free",
         "oc/big-pickle",
-        "oc/beam-free",
-        "oc/iceman-free",
-        "oc/seaglass-alpha-free",
     ],
     "vibe-coder": [
         "oc/deepseek-v4.1-flash-free",
         "oc/big-pickle",
         "oc/mimo-v2.6-flash-free",
-        "oc/nemotron-3.5-super-vl-free",
-        "oc/beam-free",
-        "oc/flint-40b-free",
     ],
     "vibe-fast": [
         "oc/nemotron-3.5-lightning-free",
         "oc/mimo-v2.6-flash-free",
         "oc/hy4-flash-free",
-        "oc/flint-40b-free",
-        "oc/deepseek-v4.1-flash-free",
-        "oc/big-pickle",
     ],
 }
 
