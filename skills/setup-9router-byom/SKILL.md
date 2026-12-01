@@ -1,11 +1,11 @@
 ---
 name: setup-9router-byom
-description: Set up a local 9Router proxy (4 free-tier providers) as Antigravity's model backend through agy-byom, creating the 3 Vibe combos (vibe-architect / vibe-coder / vibe-fast) plus the matching OpenCode config. Use when the user says "setup 9Router", "cài 9router + agy-byom", "kết nối 9router với antigravity", "tạo combo vibe", or asks to move this whole setup to a new machine.
+description: Set up a local 9Router proxy with OpenCode Free (zero API keys needed) as Antigravity's model backend through agy-byom, creating the 3 Vibe combos (vibe-architect / vibe-coder / vibe-fast) plus the matching OpenCode config, with optional expansion later via rebuild-9router-combos. Use when the user says "setup 9Router", "cài 9router + agy-byom", "kết nối 9router với antigravity", "tạo combo vibe", or asks to move this whole setup to a new machine.
 ---
 
 # Setup 9Router + agy-byom
 
-Automates everything scriptable. Stops and asks the user for the two steps that cannot be scripted.
+Automates everything scriptable. By default it uses **OpenCode Free only (zero API keys required)** so new machines are ready in minutes, and you can optionally expand to extra providers anytime later with `rebuild-9router-combos`. Stops and asks the user for the two steps that cannot be scripted.
 
 Scripts live next to this file in `scripts/`. All are Python 3 stdlib only. None of them ever prints an API key.
 
@@ -19,34 +19,32 @@ Work through the steps in order. Tell the user what you are doing in their langu
 python3 scripts/preflight.py
 ```
 
-Read the JSON. Note `nineRouter.reachable`, `nineRouter.activeProviders`, `nineRouter.hasActiveApiKey`, `agyByom.binaryPath`, `agyByom.gatewayRunning`.
+Read the JSON. Note `nineRouter.reachable`, `nineRouter.hasOpencodeFree`, `nineRouter.opencodeModelCount`, `nineRouter.activeProviders`, `nineRouter.hasActiveApiKey`, `agyByom.binaryPath`, `agyByom.gatewayRunning`.
 
-### Step 2 - 9Router providers (manual, only if needed)
+### Step 2 - 9Router + OpenCode Free (manual, only if needed)
 
-Skip entirely when `nineRouter.reachable` is true AND `hasActiveApiKey` is true AND `activeProviders` already covers the four expected providers (`nvidia`, `openrouter`, `cloudflare-ai`, plus the built-in OpenCode Free).
+Skip entirely when `nineRouter.reachable` is true AND `nineRouter.hasActiveApiKey` is true AND `nineRouter.hasOpencodeFree` is true.
 
 Otherwise **stop and guide the user**. Give them this checklist in their own language:
 
 1. Install and start 9Router, then open `http://localhost:20128/`:
    - `npm install -g 9router && 9router`
    - or Docker per the project README
-2. In **Providers**, connect these four free-tier providers with their own free keys. Do not ask the user to share keys with you.
-   - **OpenCode Free** - no key needed
-   - **NVIDIA NIM** - free key at `https://build.nvidia.com`
-   - **OpenRouter** - free key at `https://openrouter.ai/keys`
-   - **Cloudflare Workers AI** - free token plus Account ID at `https://dash.cloudflare.com`
-3. Enable the models each provider offers (the "Active All" button per provider is fine).
-4. Confirm **Endpoint & Key** shows an active Default Key.
+2. In **Providers → OpenCode Free**, click **Active All** (zero API keys needed).
+3. Confirm **Endpoint & Key** shows an active Default Key.
+4. *(Optional)* Extra free-tier providers (NVIDIA NIM, OpenRouter, Cloudflare Workers AI, etc.) are **not required** right now. They can add extra keys anytime later and ask the agent to rebuild the 3 combos with the `rebuild-9router-combos` skill.
 
 Then ask the user to reply when done, and re-run `preflight.py` before continuing.
 
 ### Step 3 - Combos (auto)
 
-Dry run first, show the user which models are included and which were skipped because the upstream is not live:
+Dry run first, show the user which models are `included`, which were `skipped`, and any auto-`supplemented` models:
 
 ```bash
 python3 scripts/setup_9router_combos.py --dry-run
 ```
+
+`setup_9router_combos.py` builds the 3 default OpenCode-Free combos (`DEFAULT_OC_COMBOS`), automatically filters out dead/rotated models against live `/v1/models`, and auto-supplements from live eligible OpenCode Free models if OpenCode rotated its free list so a combo drops below 2 live models.
 
 If the plan looks right, apply it. Add `--prune-fake-claude` only when the user confirms they no longer need the old duplicate Claude-named combos (they existed to spoof model IDs for Claude Desktop):
 
@@ -55,6 +53,8 @@ python3 scripts/setup_9router_combos.py
 ```
 
 The script backs up the DB to `~/.9router/db/backups/` before writing, then upserts the three combos by name.
+
+If the user already connected extra providers (e.g. NVIDIA NIM, OpenRouter, Cloudflare) and wants multi-provider fallback ordering across all live providers, suggest running the `rebuild-9router-combos` skill after setup completes.
 
 ### Step 4 - agy-byom (auto)
 

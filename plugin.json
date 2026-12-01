@@ -1,15 +1,16 @@
 {
   "name": "tuanlee-9router-byom",
   "displayName": "TuanLee 9Router + BYOM",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "TuanLee",
   "homepage": "https://github.com/tuanlee-tech/9router-byom",
   "repository": "https://github.com/tuanlee-tech/9router-byom",
-  "description": "One-shot setup by TuanLee that wires a local 9Router (4 free-tier providers: OpenCode Free, NVIDIA NIM, OpenRouter, Cloudflare) into Antigravity through agy-byom, creating the 3 Vibe combos and the matching OpenCode config. Automates everything scriptable and pauses with instructions for the manual steps.",
+  "description": "One-shot setup for 9Router + agy-byom with OpenCode Free (zero API keys) by default, plus skills to rebuild combos when OpenCode rotates models or when you add extra provider keys. Automates everything scriptable and pauses with instructions for the manual steps.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi",
     "Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom",
-    "Cập nhật lại 3 combo 9Router dựa trên các provider đang bật"
+    "Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi",
+    "OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi"
   ]
 }

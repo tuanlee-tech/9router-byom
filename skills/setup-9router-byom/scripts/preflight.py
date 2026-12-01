@@ -43,10 +43,15 @@ def db_query(sql, args=()):
 
 def main():
     models = try_json(f"{ROUTER}/v1/models")
-    ids = [m.get("id", "") for m in models.get("data", [])] if "data" in models else []
+    data = models.get("data", []) if "data" in models else []
+    ids = [m.get("id", "") for m in data] if data else []
+    oc_ids = [i for i in ids if i.startswith("oc/")] if ids else []
 
     providers = db_query("SELECT provider, isActive FROM providerConnections")
     active = sorted({p for p, a in providers if a}) if providers else []
+
+    # Live providers from /v1/models (owned_by != combo, truthy)
+    live_providers = sorted({m.get("owned_by") for m in data if m.get("owned_by") and m.get("owned_by") != "combo"})
 
     key_rows = db_query("SELECT COUNT(*) FROM apiKeys WHERE isActive = 1")
     combos = db_query("SELECT name FROM combos ORDER BY name")
@@ -69,6 +74,9 @@ def main():
             "dbExists": os.path.exists(DB),
             "hasActiveApiKey": bool(key_rows and key_rows[0][0]),
             "activeProviders": active,
+            "liveProviders": live_providers,
+            "opencodeModelCount": len(oc_ids),
+            "hasOpencodeFree": len(oc_ids) > 0,
             "existingCombos": [c[0] for c in combos] if combos else [],
             "liveModelCount": len(ids),
             "hasVibeCombos": all(x in ids for x in ("vibe-architect", "vibe-coder", "vibe-fast")),

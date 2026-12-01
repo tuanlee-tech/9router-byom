@@ -189,14 +189,16 @@
       </div>
     </div>
 
-    <h1>9Router + agy-byom cho Antigravity</h1>
-    <p class="lead">Biến 4 provider miễn phí thành backend model cho Antigravity qua một gateway cục bộ. Cài một lần, sau đó chỉ cần bảo agent tự setup phần còn lại.</p>
+    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.0</span></h1>
+    <p class="lead">Chạy ngay với <strong>OpenCode Free (0 API key)</strong> qua gateway cục bộ trong ~2 phút. Cài một lần để agent tự setup toàn bộ, và có sẵn skill tự rebuild 3 combo khi bạn thêm API key mới hoặc OpenCode xoay vòng model.</p>
 
     <div class="badges">
-      <span class="badge hot">4 Provider Free</span>
+      <span class="badge hot">0 API Key mặc định</span>
+      <span class="badge hot">OpenCode Free</span>
       <span class="badge hot">3 Combo Fallback</span>
+      <span class="badge">Tự rebuild combo</span>
       <span class="badge">Linux / macOS / Windows</span>
-      <span class="badge">~5&ndash;10 phút</span>
+      <span class="badge">~2&ndash;5 phút</span>
     </div>
   </header>
 
@@ -237,22 +239,18 @@
         <text x="360" y="190" text-anchor="middle" fill="#FDBA74" font-family="system-ui,sans-serif" font-size="13" font-weight="700">9Router</text>
         <text x="360" y="206" text-anchor="middle" fill="#8AA0BC" font-family="ui-monospace,monospace" font-size="11">127.0.0.1:20128</text>
 
-        <line x1="130" y1="216" x2="130" y2="248" stroke="#F97316" stroke-width="1.5" marker-end="url(#ar)"/>
-        <line x1="288" y1="216" x2="288" y2="248" stroke="#F97316" stroke-width="1.5" marker-end="url(#ar)"/>
-        <line x1="446" y1="216" x2="446" y2="248" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#ar)"/>
-        <line x1="604" y1="216" x2="604" y2="248" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="260" y1="216" x2="220" y2="248" stroke="#F97316" stroke-width="1.8" marker-end="url(#ar)"/>
+        <line x1="460" y1="216" x2="500" y2="248" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ar)"/>
 
         <g font-family="system-ui,sans-serif" font-size="11.5" font-weight="620">
-          <rect x="52" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
-          <text x="130" y="275" text-anchor="middle" fill="#CBD8EA">OpenCode Free</text>
-          <rect x="210" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
-          <text x="288" y="275" text-anchor="middle" fill="#CBD8EA">NVIDIA NIM</text>
-          <rect x="368" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
-          <text x="446" y="275" text-anchor="middle" fill="#CBD8EA">OpenRouter</text>
-          <rect x="526" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
-          <text x="604" y="275" text-anchor="middle" fill="#CBD8EA">Cloudflare</text>
+          <rect x="70" y="250" width="280" height="44" rx="9" fill="#131F35" stroke="#34D399" stroke-opacity=".7"/>
+          <text x="210" y="270" text-anchor="middle" fill="#34D399" font-weight="700">OpenCode Free</text>
+          <text x="210" y="285" text-anchor="middle" fill="#9FB4D0" font-size="10.5">Mặc định &middot; 0 API key &middot; bật là chạy</text>
+          <rect x="370" y="250" width="280" height="44" rx="9" fill="#131F35" stroke="#2B3F5C" stroke-dasharray="4 3"/>
+          <text x="510" y="270" text-anchor="middle" fill="#CBD8EA">Provider mở rộng (Tuỳ chọn)</text>
+          <text x="510" y="285" text-anchor="middle" fill="#7B8CA6" font-size="10.5">NVIDIA NIM / OpenRouter / Cloudflare / ...</text>
         </g>
-        <text x="360" y="310" text-anchor="middle" fill="#71829A" font-family="system-ui,sans-serif" font-size="10.5">Mọi thứ chạy cục bộ trên máy bạn, không có dữ liệu đi qua server lạ</text>
+        <text x="360" y="313" text-anchor="middle" fill="#71829A" font-family="system-ui,sans-serif" font-size="10.5">Mọi thứ chạy cục bộ trên máy bạn, không có dữ liệu đi qua server lạ</text>
       </svg>
     </div>
 
@@ -260,24 +258,24 @@
       <div class="card">
         <h4><span class="dot g"></span> Agent tự làm</h4>
         <ul style="margin:0;padding-left:20px;font-size:14px">
-          <li>Dò môi trường</li>
-          <li>Tạo 3 combo từ model còn sống</li>
+          <li>Dò môi trường &amp; model sống</li>
+          <li>Tạo 3 combo OpenCode Free (tự lọc model chết)</li>
           <li>Backup SQLite trước khi ghi</li>
           <li>Cài agy-byom nếu thiếu</li>
           <li>Ghi provider, routing, sync</li>
-          <li>Tạo config OpenCode</li>
-          <li>Test 3 combo</li>
+          <li>Tạo config OpenCode &amp; test 3 combo</li>
+          <li>Rebuild lại combo khi thêm key mới / đổi list model</li>
         </ul>
       </div>
       <div class="card">
         <h4><span class="dot o"></span> Bạn làm tay</h4>
         <ul style="margin:0;padding-left:20px;font-size:14px">
           <li>Cài 9Router</li>
-          <li>Tự lấy 4 API key free</li>
+          <li>Bật OpenCode Free (0 API key)</li>
           <li>Restart Antigravity 1 lần</li>
           <li>Chọn Executor Model</li>
         </ul>
-        <p class="note" style="margin:10px 0 0;font-size:12.5px">Ít hơn nữa thì không được: 4 bước này cần bạn bấm trong UI hoặc tự đăng ký tài khoản.</p>
+        <p class="note" style="margin:10px 0 0;font-size:12.5px">Không cần tạo thêm API key nào khác để bắt đầu. Nếu sau này muốn thêm provider, chỉ cần gắn key rồi bảo agent rebuild combo.</p>
       </div>
     </div>
   </section>
@@ -334,8 +332,8 @@ Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>C
   </section>
 
   <section id="s2">
-    <h2><span class="num">2</span> Cài 9Router và lấy 4 API key free</h2>
-    <p>Chuẩn bị: Node.js 18 trở lên và Python 3. Đây là phần duy nhất bắt buộc bạn tự làm, vì mỗi người phải tự đăng ký tài khoản free của mình.</p>
+    <h2><span class="num">2</span> Cài 9Router và bật OpenCode Free (0 API Key)</h2>
+    <p>Chuẩn bị: Node.js 18 trở lên và Python 3. Không cần đăng ký tài khoản ngoài hay lấy API key phức tạp — mặc định chỉ dùng <strong>OpenCode Free</strong> là chạy được ngay.</p>
 
     <div class="cmd"><pre><span class="tgs"># cài và chạy 9Router</span>
 npm install -g 9router
@@ -344,52 +342,59 @@ npm install -g 9router
 
     <p>Rồi mở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> và vào tab <strong>Providers</strong>.</p>
 
-    <h3>Bốn provider free cần bật</h3>
+    <h3>Provider mặc định (bắt buộc)</h3>
 
     <div class="prov">
       <div class="ic">OC</div>
       <div>
-        <div class="nm">OpenCode Free <span class="pill ok">Có sẵn</span></div>
-        <div class="ds">Không cần API key. Mở provider và bấm <strong>Active All</strong> là xong.</div>
+        <div class="nm">OpenCode Free <span class="pill ok">Có sẵn &middot; 0 Key</span></div>
+        <div class="ds">Không cần API key. Mở provider <strong>OpenCode Free</strong> và bấm <strong>Active All</strong> là xong.</div>
       </div>
     </div>
 
-    <div class="prov">
-      <div class="ic">NV</div>
-      <div>
-        <div class="nm">NVIDIA NIM <span class="pill fr">Free</span></div>
-        <div class="ds">Đăng ký tài khoản free tại <a href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">build.nvidia.com</a>, lấy API key, dán vào provider, bấm <strong>Active All</strong>.</div>
-      </div>
-    </div>
+    <details>
+      <summary>Tuỳ chọn: Thêm provider free khác nếu muốn tăng quota (có thể làm sau)</summary>
+      <div class="body">
+        <p style="margin-bottom:10px">Bạn hoàn toàn có thể bỏ qua phần này lúc cài đặt ban đầu. Khi nào dùng nhiều và muốn tăng quota hoặc dự phòng đa nguồn, chỉ cần gắn thêm các key miễn phí dưới đây rồi bảo agent chạy skill <code>rebuild-9router-combos</code>:</p>
 
-    <div class="prov">
-      <div class="ic">OR</div>
-      <div>
-        <div class="nm">OpenRouter <span class="pill fr">Free</span></div>
-        <div class="ds">Lấy key tại <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>. Free tier khoảng 200 request mỗi ngày, không cần thẻ. Dán key rồi bấm <strong>Active All</strong>.</div>
-      </div>
-    </div>
+        <div class="prov">
+          <div class="ic">NV</div>
+          <div>
+            <div class="nm">NVIDIA NIM <span class="pill fr">Tuỳ chọn &middot; Free</span></div>
+            <div class="ds">Đăng ký tài khoản free tại <a href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">build.nvidia.com</a>, lấy API key, dán vào provider, bấm <strong>Active All</strong>.</div>
+          </div>
+        </div>
 
-    <div class="prov">
-      <div class="ic">CF</div>
-      <div>
-        <div class="nm">Cloudflare Workers AI <span class="pill fr">Free</span></div>
-        <div class="ds">Vào <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">dash.cloudflare.com</a>, tạo API Token có quyền Workers AI, lấy thêm Account ID, dán cả hai vào provider, bấm <strong>Active All</strong>.</div>
+        <div class="prov">
+          <div class="ic">OR</div>
+          <div>
+            <div class="nm">OpenRouter <span class="pill fr">Tuỳ chọn &middot; Free</span></div>
+            <div class="ds">Lấy key tại <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>. Free tier khoảng 200 request mỗi ngày, không cần thẻ. Dán key rồi bấm <strong>Active All</strong>.</div>
+          </div>
+        </div>
+
+        <div class="prov">
+          <div class="ic">CF</div>
+          <div>
+            <div class="nm">Cloudflare Workers AI <span class="pill fr">Tuỳ chọn &middot; Free</span></div>
+            <div class="ds">Vào <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">dash.cloudflare.com</a>, tạo API Token có quyền Workers AI, lấy thêm Account ID, dán cả hai vào provider, bấm <strong>Active All</strong>.</div>
+          </div>
+        </div>
       </div>
-    </div>
+    </details>
 
     <h3>Kiểm tra lần cuối</h3>
     <ul>
       <li>Tab <strong>Endpoint &amp; Key</strong> phải có <strong>Default Key</strong> đang bật. Đây là key mà agy-byom sẽ dùng để gọi 9Router.</li>
-      <li>Mỗi provider sau khi bật phải hiện chữ <strong>Connected</strong> màu xanh.</li>
+      <li>Provider <strong>OpenCode Free</strong> phải hiển thị các model đang hoạt động (đã bấm <strong>Active All</strong>).</li>
     </ul>
 
     <div class="callout stop">
       <span class="lbl">Bảo mật</span>
-      <p>Không dán API key vào chat, không gửi cho người khác. Script setup đọc key trực tiếp từ SQLite cục bộ của 9Router, trong bộ nhớ, và không bao giờ in ra màn hình hay ghi vào log.</p>
+      <p>Nếu sau này bạn có gắn thêm API key, không dán API key vào chat và không gửi cho người khác. Script setup đọc Default Key trực tiếp từ SQLite cục bộ của 9Router trong bộ nhớ và không bao giờ in ra màn hình hay ghi vào log.</p>
     </div>
 
-    <label class="check"><input type="checkbox" data-k="s2"><span>9Router đang chạy, 4 provider đã Connected, Default Key đang bật</span></label>
+    <label class="check"><input type="checkbox" data-k="s2"><span>9Router đang chạy, OpenCode Free đã bật Active All, Default Key đang bật</span></label>
   </section>
 
   <section id="s3">
@@ -428,17 +433,18 @@ npm install -g 9router
   </section>
 
   <section id="s5">
-    <h2><span class="num">5</span> Ba combo và chuỗi fallback</h2>
-    <p>Mỗi combo là một chuỗi dự phòng. Model đầu chết thì 9Router tự nhảy sang model kế tiếp, nên bạn không phải làm gì.</p>
+    <h2><span class="num">5</span> Ba combo mặc định (OpenCode Free)</h2>
+    <p>Mặc định v2.0 dùng toàn bộ model miễn phí từ OpenCode Free (không cần API key). Mỗi combo là một chuỗi dự phòng: model đầu chết thì 9Router tự nhảy sang model kế tiếp, nên bạn không phải làm gì.</p>
 
     <div class="combo">
       <div class="hd"><span class="cn">vibe-architect</span><span class="pill fr">pro</span><span class="role">Suy luận sâu, lên plan, debug khó</span></div>
       <ol>
-        <li><code>nvidia/nvidia/nemotron-3-ultra-550b-a55b</code></li>
-        <li><code>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</code></li>
-        <li><code>oc/deepseek-v4.1-flash-free</code></li>
         <li><code>oc/nemotron-3.5-super-vl-free</code></li>
-        <li><code>cf/@cf/openai/gpt-oss-120b</code></li>
+        <li><code>oc/deepseek-v4.1-flash-free</code></li>
+        <li><code>oc/big-pickle</code></li>
+        <li><code>oc/beam-free</code></li>
+        <li><code>oc/iceman-free</code></li>
+        <li><code>oc/seaglass-alpha-free</code></li>
       </ol>
     </div>
 
@@ -448,29 +454,44 @@ npm install -g 9router
         <li><code>oc/deepseek-v4.1-flash-free</code></li>
         <li><code>oc/big-pickle</code></li>
         <li><code>oc/mimo-v2.6-flash-free</code></li>
-        <li><code>nvidia/poolside/laguna-xs-2.1</code></li>
-        <li><code>openrouter/nvidia/nemotron-3.5-super-vl:free</code></li>
-        <li><code>cf/@cf/qwen/qwen3.8-27b</code></li>
-        <li><code>cf/@cf/qwen/qwen2.5-coder-32b-instruct</code></li>
+        <li><code>oc/nemotron-3.5-super-vl-free</code></li>
+        <li><code>oc/beam-free</code></li>
+        <li><code>oc/flint-40b-free</code></li>
       </ol>
     </div>
 
     <div class="combo">
       <div class="hd"><span class="cn">vibe-fast</span><span class="pill fr">flash_lite</span><span class="role">Đọc lướt, tóm tắt, commit, sub-agent</span></div>
       <ol>
-        <li><code>nvidia/nvidia/nemotron-3.5-lightning-30b-a3b</code></li>
         <li><code>oc/nemotron-3.5-lightning-free</code></li>
         <li><code>oc/mimo-v2.6-flash-free</code></li>
-        <li><code>openrouter/nvidia/nemotron-3.5-lightning:free</code></li>
-        <li><code>nvidia/nvidia/nemotron-3.5-bolt-e4b</code></li>
-        <li><code>cf/@cf/openai/gpt-oss-20b</code></li>
-        <li><code>cf/@cf/meta/llama-4-scout-17b-16e-instruct</code></li>
+        <li><code>oc/hy4-flash-free</code></li>
+        <li><code>oc/flint-40b-free</code></li>
+        <li><code>oc/deepseek-v4.1-flash-free</code></li>
+        <li><code>oc/big-pickle</code></li>
       </ol>
     </div>
+  </section>
 
-    <h3>Câu lệnh dùng lại sau này</h3>
+  <section id="s6">
+    <h2><span class="num">6</span> Tái tạo / Cập nhật combo khi thêm key hoặc đổi model</h2>
+    <p>Plugin có sẵn skill <code>rebuild-9router-combos</code> cho hai tình huống hay gặp về sau. Khi rebuild combo, <strong>không cần restart Antigravity</strong> vì 3 tên combo vẫn giữ nguyên.</p>
+
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="card">
+        <h4><span class="dot g"></span> Khi thêm provider / API key mới</h4>
+        <p style="font-size:13.5px;margin:0">Bạn vừa gắn NVIDIA NIM, OpenRouter, Cloudflare... vào 9Router? Agent sẽ quét toàn bộ model sống, xen kẽ các provider trong chuỗi fallback để tránh rate limit của một nguồn.</p>
+      </div>
+      <div class="card">
+        <h4><span class="dot o"></span> Khi OpenCode Free đổi list model</h4>
+        <p style="font-size:13.5px;margin:0">OpenCode thường xuyên xoay vòng model free. Agent sẽ lọc bỏ model đã chết, chấm điểm khả năng tool/reasoning/context của model mới và sắp xếp lại ngay.</p>
+      </div>
+    </div>
+
+    <h3>Câu lệnh dùng lại trong Antigravity</h3>
+    <div class="prompt">Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi<button class="cp" type="button" data-copy="Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi">Copy</button></div>
+    <div class="prompt">OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi<button class="cp" type="button" data-copy="OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi">Copy</button></div>
     <div class="prompt">Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom<button class="cp" type="button" data-copy="Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom">Copy</button></div>
-    <div class="prompt">Cập nhật lại 3 combo 9Router dựa trên các provider đang bật<button class="cp" type="button" data-copy="Cập nhật lại 3 combo 9Router dựa trên các provider đang bật">Copy</button></div>
   </section>
 
   <section id="faq">
@@ -484,16 +505,16 @@ npm install -g 9router
     </details>
 
     <details>
-      <summary>Combo báo 0 live models</summary>
+      <summary>Combo báo 0 live models hoặc OpenCode vừa đổi danh sách model</summary>
       <div class="body">
-        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không, và trong từng provider đã bấm <strong>Active All</strong> chưa. Script setup cố tình dừng lại thay vì ghi một combo rỗng, nên bạn cứ bật provider rồi chạy lại.</p>
+        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không, và trong <strong>OpenCode Free</strong> đã bấm <strong>Active All</strong> chưa. Nếu OpenCode vừa đổi list model free, hãy chạy câu <code>OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi</code> để agent quét lại danh sách mới.</p>
       </div>
     </details>
 
     <details>
-      <summary>Phản hồi chậm hoặc timeout</summary>
+      <summary>Phản hồi chậm hoặc bị giới hạn tốc độ</summary>
       <div class="body">
-        <p>Free tier đôi lúc nghẽn, nhất là giờ cao điểm. 9Router sẽ tự fallback sang model kế tiếp. Cần nhanh hơn thì đổi tạm Executor Model sang <code>[9Router] Vibe Fast</code>, hoặc bỏ bớt provider đang chậm khỏi đầu chuỗi.</p>
+        <p>Free tier đôi lúc nghẽn vào giờ cao điểm. 9Router sẽ tự fallback sang model kế tiếp. Nếu cần thêm hạn mức và tốc độ ổn định hơn, bạn có thể thêm key free từ NVIDIA NIM, OpenRouter hoặc Cloudflare Workers AI vào 9Router rồi bảo agent chạy skill <code>rebuild-9router-combos</code>.</p>
       </div>
     </details>
 
@@ -507,7 +528,7 @@ npm install -g 9router
     <details>
       <summary>Muốn chuyển toàn bộ sang máy khác</summary>
       <div class="body">
-        <p>Copy thư mục <code>~/.gemini/config/plugins/tuanlee-9router-byom</code> sang máy mới, restart Antigravity, rồi bảo agent chạy lại câu setup. Phần 9Router và API key vẫn phải làm tay trên máy mới vì key là của riêng bạn.</p>
+        <p>Clone repo hoặc copy thư mục <code>~/.gemini/config/plugins/tuanlee-9router-byom</code> sang máy mới, bật 9Router + Active All trên OpenCode Free (không cần API key), restart Antigravity rồi bảo agent chạy lại câu setup. Nếu bạn có thêm key riêng ở các provider khác thì tự gắn lại trên máy mới.</p>
       </div>
     </details>
   </section>
