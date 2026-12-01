@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Read-only preflight for the 9Router + agy-byom setup. Prints JSON. Never prints secrets."""
+import json
+import os
+import shutil
+import sqlite3
+import sys
+import urllib.request
+
+ROUTER = os.environ.get("NINE_ROUTER_URL", "http://127.0.0.1:20128").rstrip("/")
+GATEWAY = os.environ.get("BYOM_URL", "http://127.0.0.1:24180").rstrip("/")
+DB = os.path.expanduser("~/.9router/db/data.sqlite")
+BYOM_CFG = os.path.expanduser("~/.config/agy-byom/config.json")
+OC_DIR = os.path.expanduser("~/.config/opencode")
+OC_CFG = os.path.join(OC_DIR, "opencode.jsonc")
+
+
+def get_json(url, timeout=5):
+    req = urllib.request.Request(url, headers={"Origin": GATEWAY, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def try_json(url, timeout=5):
+    try:
+        return get_json(url, timeout)
+    except Exception as e:  # noqa: BLE001
+        return {"_error": f"{type(e).__name__}: {e}"}
+
+
+def db_query(sql, args=()):
+    if not os.path.exists(DB):
+        return None
+    try:
+        con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=5)
+        try:
+            return con.execute(sql, args).fetchall()
+        finally:
+            con.close()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def main():
+    models = try_json(f"{ROUTER}/v1/models")
+    ids = [m.get("id", "") for m in models.get("data", [])] if "data" in models else []
+
+    providers = db_query("SELECT provider, isActive FROM providerConnections")
+    active = sorted({p for p, a in providers if a}) if providers else []
+
+    key_rows = db_query("SELECT COUNT(*) FROM apiKeys WHERE isActive = 1")
+    combos = db_query("SELECT name FROM combos ORDER BY name")
+
+    binary = shutil.which("agy-byom")
+    if not binary:
+        for cand in ("~/.local/bin/agy-byom", "/usr/local/bin/agy-byom", "~/.agy-byom/bin/agy-byom"):
+            p = os.path.expanduser(cand)
+            if os.path.isfile(p) and os.access(p, os.X_OK):
+                binary = p
+                break
+
+    health = try_json(f"{GATEWAY}/healthz", timeout=3)
+
+    out = {
+        "python": sys.version.split()[0],
+        "nineRouter": {
+            "url": ROUTER,
+            "reachable": "data" in models,
+            "dbExists": os.path.exists(DB),
+            "hasActiveApiKey": bool(key_rows and key_rows[0][0]),
+            "activeProviders": active,
+            "existingCombos": [c[0] for c in combos] if combos else [],
+            "liveModelCount": len(ids),
+            "hasVibeCombos": all(x in ids for x in ("vibe-architect", "vibe-coder", "vibe-fast")),
+        },
+        "agyByom": {
+            "binaryPath": binary,
+            "gatewayUrl": GATEWAY,
+            "gatewayRunning": "data" not in health and "_error" not in health,
+            "configExists": os.path.exists(BYOM_CFG),
+        },
+        "opencode": {
+            "configDirExists": os.path.isdir(OC_DIR),
+            "configExists": os.path.exists(OC_CFG),
+        },
+    }
+    json.dump(out, sys.stdout, indent=2, ensure_ascii=False)
+    print()
+
+
+if __name__ == "__main__":
+    main()

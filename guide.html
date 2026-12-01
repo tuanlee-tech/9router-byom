@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TuanLee 9Router + BYOM | Hướng dẫn cài đặt</title>
+<style>
+  :root{
+    --bg:#0B1120; --bg2:#111C31; --card:#131F35; --card2:#17263F;
+    --line:#24354F; --fg:#E8EEF9; --fg2:#A3B4CE; --fg3:#7B8CA6;
+    --accent:#F97316; --accent2:#FB923C; --cyan:#38BDF8; --indigo:#818CF8;
+    --ok:#34D399; --warn:#FBBF24; --radius:14px;
+    --code-bg:#0A1220; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+  }
+  html[data-theme="light"]{
+    --bg:#F6F8FC; --bg2:#EDF2FA; --card:#FFFFFF; --card2:#F3F7FD;
+    --line:#D8E2F0; --fg:#0F1B2D; --fg2:#4A5C77; --fg3:#71829A;
+    --accent:#EA580C; --accent2:#F97316; --cyan:#0284C7; --indigo:#4F46E5;
+    --ok:#059669; --warn:#B45309;
+    --code-bg:#0F1B2D; --shadow:0 1px 2px rgba(16,32,56,.08),0 12px 32px -16px rgba(16,32,56,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg); font-size:16px; line-height:1.65;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 96px}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--cyan));z-index:50;transition:width .25s ease}
+
+  header.hero{padding:56px 0 8px}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .brand svg{width:58px;height:58px;flex:0 0 auto}
+  .brand .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);font-weight:650}
+  .brand .who{font-size:15px;font-weight:650;color:var(--accent)}
+  h1{font-size:clamp(26px,4.4vw,38px);line-height:1.2;margin:0 0 14px;letter-spacing:-.02em;font-weight:750}
+  .lead{font-size:17px;color:var(--fg2);max-width:64ch;margin:0 0 22px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .badge{font-size:12.5px;font-weight:620;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--fg2)}
+  .badge.hot{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent2);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:40;padding:12px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:8px}
+  .topbar .t{font-size:13.5px;font-weight:650;color:var(--fg2)}
+  .topbar .t b{color:var(--fg)}
+  #themeBtn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:620;cursor:pointer;display:flex;align-items:center;gap:7px}
+  #themeBtn:hover{border-color:var(--accent)}
+
+  section{margin:44px 0 0;scroll-margin-top:70px}
+  h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em;font-weight:720;display:flex;align-items:center;gap:11px}
+  h2 .num{flex:0 0 auto;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:750;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent) 34%,transparent)}
+  h3{font-size:15.5px;margin:24px 0 8px;font-weight:680;color:var(--fg)}
+  p{margin:0 0 13px;color:var(--fg2)}
+  p.note{font-size:14px;color:var(--fg3)}
+  a{color:var(--cyan);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--cyan) 34%,transparent)}
+  a:hover{border-bottom-color:var(--cyan)}
+  strong{color:var(--fg);font-weight:660}
+  ul,ol{margin:0 0 14px;padding-left:22px;color:var(--fg2)}
+  li{margin:5px 0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card h4{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card h4 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+  .dot.g{background:var(--ok)} .dot.o{background:var(--accent)}
+
+  .callout{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;color:var(--fg)}
+  .callout.stop{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+  .callout .lbl{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:var(--accent2);margin-bottom:5px}
+  .callout.stop .lbl{color:var(--warn)}
+  .callout p{margin:0;color:var(--fg)}
+
+  .cmd{position:relative;margin:12px 0}
+  .cmd pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:11px;padding:15px 52px 15px 16px;overflow-x:auto;color:#DCE7F7;font-size:13.5px;line-height:1.6}
+  html[data-theme="light"] .cmd pre{color:#DCE7F7}
+  .cmd .cp{position:absolute;top:9px;right:9px;border:1px solid #2B3F5C;background:#16243A;color:#9FB4D0;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:650;cursor:pointer;font-family:inherit;transition:all .15s}
+  .cmd .cp:hover{color:#fff;border-color:var(--accent)}
+  .cmd .cp.done{color:var(--ok);border-color:var(--ok)}
+  .tok{color:#FB923C} .tcy{color:#7DD3FC} .tgs{color:#94A3B8}
+
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:14px 0 0}
+  .tabs button{border:0;background:none;color:var(--fg3);font-family:inherit;font-size:13.5px;font-weight:640;padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+  .panel[hidden]{display:none}
+
+  .step{position:relative;padding-left:0}
+  .check{display:flex;align-items:flex-start;gap:11px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin:16px 0 0;cursor:pointer;user-select:none}
+  .check:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .check input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:19px;height:19px;margin:2px 0 0;border:1.5px solid var(--fg3);border-radius:5px;cursor:pointer;position:relative;background:transparent}
+  .check input:checked{background:var(--ok);border-color:var(--ok)}
+  .check input:checked::after{content:"";position:absolute;left:5.5px;top:2px;width:5px;height:10px;border:solid #0B1120;border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .check span{font-size:14px;color:var(--fg2);line-height:1.5}
+  .check input:checked + span{color:var(--fg3);text-decoration:line-through}
+
+  .prov{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:10px 0}
+  .prov .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:750;background:var(--card2);border:1px solid var(--line);color:var(--accent2)}
+  .prov .nm{font-size:14.5px;font-weight:680;color:var(--fg);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:10.5px;font-weight:720;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid}
+  .pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+  .pill.fr{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 45%,transparent);background:color-mix(in srgb,var(--cyan) 12%,transparent)}
+  .prov .ds{font-size:13.5px;color:var(--fg2);margin-top:3px}
+  .prov .ds a{font-size:13px}
+
+  .combo{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0;background:var(--card)}
+  .combo > .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 17px;background:var(--card2);border-bottom:1px solid var(--line)}
+  .combo .cn{font-family:ui-monospace,monospace;font-size:14.5px;font-weight:700;color:var(--fg)}
+  .combo .role{font-size:12.5px;color:var(--fg3)}
+  .combo ol{margin:0;padding:13px 17px 13px 40px;font-size:13px}
+  .combo ol li{margin:4px 0}
+  .combo ol li code{color:var(--cyan);font-size:12.5px}
+  .combo ol li:first-child code{color:var(--ok);font-weight:640}
+
+  details{border:1px solid var(--line);border-radius:11px;background:var(--card);margin:9px 0;overflow:hidden}
+  details summary{cursor:pointer;padding:13px 17px;font-size:14px;font-weight:640;color:var(--fg);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-size:17px;color:var(--fg3);font-weight:400;flex:0 0 auto}
+  details[open] summary::after{content:"\2212"}
+  details .body{padding:0 17px 15px;font-size:14px;color:var(--fg2)}
+  details .body p:last-child{margin-bottom:0}
+  details .body code{background:var(--code-bg);color:#DCE7F7;padding:1.5px 6px;border-radius:5px;font-size:12.5px;border:1px solid var(--line)}
+
+  .diagram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:16px 0;overflow-x:auto}
+  .diagram svg{display:block;margin:0 auto;min-width:520px;max-width:100%;height:auto}
+
+  .prompt{position:relative;background:color-mix(in srgb,var(--indigo) 11%,var(--card));border:1px solid color-mix(in srgb,var(--indigo) 38%,var(--line));border-radius:11px;padding:15px 52px 15px 17px;margin:12px 0;font-size:14.5px;color:var(--fg);font-weight:580}
+  .prompt .cp{position:absolute;top:9px;right:9px;border:1px solid color-mix(in srgb,var(--indigo) 38%,var(--line));background:color-mix(in srgb,var(--indigo) 16%,transparent);color:var(--indigo);border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:650;cursor:pointer;font-family:inherit}
+  html[data-theme="light"] .prompt .cp{color:var(--indigo)}
+  .prompt .cp.done{color:var(--ok);border-color:var(--ok)}
+
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--fg3);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  footer .fl{display:flex;align-items:center;gap:8px}
+  footer svg{width:20px;height:20px;opacity:.9}
+
+  @media (max-width:720px){
+    .grid2{grid-template-columns:1fr}
+    header.hero{padding-top:38px}
+    .wrap{padding:0 16px 72px}
+    .brand svg{width:48px;height:48px}
+    .diagram svg{min-width:460px}
+  }
+  @media print{
+    #progress,.topbar,#themeBtn,.cp,footer .fl{display:none}
+    body{background:#fff;color:#000}
+    .card,.combo,details{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <svg viewBox="0 0 128 128" role="img" aria-label="TuanLee logo">
+        <defs>
+          <linearGradient id="gRing" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#F97316"/><stop offset=".55" stop-color="#FB923C"/><stop offset="1" stop-color="#38BDF8"/>
+          </linearGradient>
+          <linearGradient id="gHub" x1="51" y1="51" x2="81" y2="81" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="14" width="100" height="100" rx="24" fill="#0F172A"/>
+        <rect x="14.75" y="14.75" width="98.5" height="98.5" rx="23.25" fill="none" stroke="url(#gRing)" stroke-width="1.5"/>
+        <g stroke-linecap="round" stroke-width="2.6" fill="none" opacity=".95">
+          <path d="M36 42 L50 57" stroke="#F97316"/><path d="M36 56 L49 62" stroke="#FB923C"/>
+          <path d="M36 72 L49 66" stroke="#FB923C"/><path d="M36 86 L50 71" stroke="#F97316"/>
+          <path d="M78 57 L92 44" stroke="#38BDF8"/><path d="M79 64 L92 64" stroke="#60A5FA"/>
+          <path d="M78 71 L92 84" stroke="#818CF8"/>
+        </g>
+        <circle cx="30" cy="42" r="4.6" fill="#F97316"/><circle cx="30" cy="56" r="4.6" fill="#FB923C"/>
+        <circle cx="30" cy="72" r="4.6" fill="#FB923C"/><circle cx="30" cy="86" r="4.6" fill="#F97316"/>
+        <circle cx="64" cy="64" r="16" fill="url(#gHub)"/>
+        <g fill="#0F172A">
+          <rect x="55.2" y="56.6" width="11.6" height="2.9" rx="1.45"/>
+          <rect x="59.55" y="56.6" width="2.9" height="14.8" rx="1.45"/>
+          <rect x="69.3" y="56.6" width="2.9" height="12.1" rx="1.45"/>
+          <rect x="69.3" y="65.8" width="9.2" height="2.9" rx="1.45"/>
+        </g>
+        <circle cx="98" cy="42" r="4.6" fill="#38BDF8"/><circle cx="98" cy="64" r="4.6" fill="#60A5FA"/>
+        <circle cx="98" cy="86" r="4.6" fill="#818CF8"/>
+      </svg>
+      <div>
+        <div class="kicker">Hướng dẫn cài đặt và sử dụng</div>
+        <div class="who">TuanLee</div>
+      </div>
+    </div>
+
+    <h1>9Router + agy-byom cho Antigravity</h1>
+    <p class="lead">Biến 4 provider miễn phí thành backend model cho Antigravity qua một gateway cục bộ. Cài một lần, sau đó chỉ cần bảo agent tự setup phần còn lại.</p>
+
+    <div class="badges">
+      <span class="badge hot">4 Provider Free</span>
+      <span class="badge hot">3 Combo Fallback</span>
+      <span class="badge">Linux / macOS / Windows</span>
+      <span class="badge">~5&ndash;10 phút</span>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <div class="t">Tiến độ: <b id="pct">0%</b> <span id="cnt" style="color:var(--fg3)"></span></div>
+    <button id="themeBtn" type="button" aria-label="Đổi giao diện">
+      <span id="themeIco">&#9788;</span><span id="themeLbl">Sáng</span>
+    </button>
+  </div>
+
+  <section id="s-arch">
+    <h2><span class="num">i</span> Kiến trúc và phân chia việc</h2>
+    <p>Antigravity giữ model Gemini gốc làm Orchestrator. Toàn bộ việc viết code và gọi tool đẩy qua agy-byom, rồi tới 9Router, rồi tới provider free.</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 720 322" role="img" aria-label="Sơ đồ kiến trúc">
+        <defs>
+          <linearGradient id="a1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#F97316" stop-opacity=".85"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".85"/>
+          </linearGradient>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#5A7192"/>
+          </marker>
+        </defs>
+        <rect x="180" y="12" width="360" height="52" rx="11" fill="#131F35" stroke="#2B3F5C"/>
+        <text x="360" y="34" text-anchor="middle" fill="#E8EEF9" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700">Antigravity</text>
+        <text x="360" y="52" text-anchor="middle" fill="#8AA0BC" font-family="system-ui,sans-serif" font-size="11">Orchestrator: Gemini gốc  |  Executor: [9Router] Vibe Coder</text>
+
+        <line x1="360" y1="64" x2="360" y2="92" stroke="#5A7192" stroke-width="1.5" marker-end="url(#ar)"/>
+
+        <rect x="215" y="94" width="290" height="46" rx="11" fill="#131F35" stroke="#2B3F5C"/>
+        <text x="360" y="114" text-anchor="middle" fill="#E8EEF9" font-family="system-ui,sans-serif" font-size="13" font-weight="700">agy-byom</text>
+        <text x="360" y="130" text-anchor="middle" fill="#8AA0BC" font-family="ui-monospace,monospace" font-size="11">127.0.0.1:24180</text>
+
+        <line x1="360" y1="140" x2="360" y2="168" stroke="#5A7192" stroke-width="1.5" marker-end="url(#ar)"/>
+
+        <rect x="215" y="170" width="290" height="46" rx="11" fill="#131F35" stroke="#F97316" stroke-opacity=".55"/>
+        <text x="360" y="190" text-anchor="middle" fill="#FDBA74" font-family="system-ui,sans-serif" font-size="13" font-weight="700">9Router</text>
+        <text x="360" y="206" text-anchor="middle" fill="#8AA0BC" font-family="ui-monospace,monospace" font-size="11">127.0.0.1:20128</text>
+
+        <line x1="130" y1="216" x2="130" y2="248" stroke="#F97316" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="288" y1="216" x2="288" y2="248" stroke="#F97316" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="446" y1="216" x2="446" y2="248" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#ar)"/>
+        <line x1="604" y1="216" x2="604" y2="248" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#ar)"/>
+
+        <g font-family="system-ui,sans-serif" font-size="11.5" font-weight="620">
+          <rect x="52" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
+          <text x="130" y="275" text-anchor="middle" fill="#CBD8EA">OpenCode Free</text>
+          <rect x="210" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
+          <text x="288" y="275" text-anchor="middle" fill="#CBD8EA">NVIDIA NIM</text>
+          <rect x="368" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
+          <text x="446" y="275" text-anchor="middle" fill="#CBD8EA">OpenRouter</text>
+          <rect x="526" y="250" width="156" height="40" rx="9" fill="#131F35" stroke="#2B3F5C"/>
+          <text x="604" y="275" text-anchor="middle" fill="#CBD8EA">Cloudflare</text>
+        </g>
+        <text x="360" y="310" text-anchor="middle" fill="#71829A" font-family="system-ui,sans-serif" font-size="10.5">Mọi thứ chạy cục bộ trên máy bạn, không có dữ liệu đi qua server lạ</text>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4><span class="dot g"></span> Agent tự làm</h4>
+        <ul style="margin:0;padding-left:20px;font-size:14px">
+          <li>Dò môi trường</li>
+          <li>Tạo 3 combo từ model còn sống</li>
+          <li>Backup SQLite trước khi ghi</li>
+          <li>Cài agy-byom nếu thiếu</li>
+          <li>Ghi provider, routing, sync</li>
+          <li>Tạo config OpenCode</li>
+          <li>Test 3 combo</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4><span class="dot o"></span> Bạn làm tay</h4>
+        <ul style="margin:0;padding-left:20px;font-size:14px">
+          <li>Cài 9Router</li>
+          <li>Tự lấy 4 API key free</li>
+          <li>Restart Antigravity 1 lần</li>
+          <li>Chọn Executor Model</li>
+        </ul>
+        <p class="note" style="margin:10px 0 0;font-size:12.5px">Ít hơn nữa thì không được: 4 bước này cần bạn bấm trong UI hoặc tự đăng ký tài khoản.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2><span class="num">1</span> Cài plugin vào Antigravity</h2>
+    <p>Copy thư mục plugin vào đúng chỗ Antigravity quét, rồi restart một lần.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="os-unix" id="tab-unix" type="button">macOS / Linux</button>
+      <button role="tab" aria-selected="false" aria-controls="os-win" id="tab-win" type="button">Windows PowerShell</button>
+    </div>
+
+    <div class="panel" id="os-unix" role="tabpanel" aria-labelledby="tab-unix">
+      <p style="margin-top:14px">Cách nhanh nhất, một dòng:</p>
+      <div class="cmd"><pre><span class="tgs"># clone thẳng vào thư mục plugin</span>
+git clone https://github.com/tuanlee-tech/9router-byom.git ~/.gemini/config/plugins/tuanlee-9router-byom</pre><button class="cp" type="button" data-copy="git clone https://github.com/tuanlee-tech/9router-byom.git ~/.gemini/config/plugins/tuanlee-9router-byom">Copy</button></div>
+      <p style="margin-bottom:4px">Cập nhật về sau:</p>
+      <div class="cmd"><pre>git -C ~/.gemini/config/plugins/tuanlee-9router-byom pull</pre><button class="cp" type="button" data-copy="git -C ~/.gemini/config/plugins/tuanlee-9router-byom pull">Copy</button></div>
+      <h3 style="margin-top:22px">Hoặc copy thủ công</h3>
+      <p>Đích đến:</p>
+      <div class="cmd"><pre><span class="tgs"># thư mục đích</span>
+~/.gemini/config/plugins/tuanlee-9router-byom</pre><button class="cp" type="button" data-copy="~/.gemini/config/plugins/tuanlee-9router-byom">Copy</button></div>
+      <p>Nếu nhận thư mục qua file nén:</p>
+      <div class="cmd"><pre>mkdir -p ~/.gemini/config/plugins
+unzip tuanlee-9router-byom.zip -d ~/.gemini/config/plugins/</pre><button class="cp" type="button" data-copy="mkdir -p ~/.gemini/config/plugins
+unzip tuanlee-9router-byom.zip -d ~/.gemini/config/plugins/">Copy</button></div>
+    </div>
+
+    <div class="panel" id="os-win" role="tabpanel" aria-labelledby="tab-win" hidden>
+      <p style="margin-top:14px">Cách nhanh nhất, một dòng:</p>
+      <div class="cmd"><pre><span class="tgs"># clone thẳng vào thư mục plugin</span>
+git clone https://github.com/tuanlee-tech/9router-byom.git "$env:USERPROFILE\.gemini\config\plugins\tuanlee-9router-byom"</pre><button class="cp" type="button" data-copy='git clone https://github.com/tuanlee-tech/9router-byom.git "$env:USERPROFILE\.gemini\config\plugins\tuanlee-9router-byom"'>Copy</button></div>
+      <p style="margin-bottom:4px">Cập nhật về sau:</p>
+      <div class="cmd"><pre>git -C "$env:USERPROFILE\.gemini\config\plugins\tuanlee-9router-byom" pull</pre><button class="cp" type="button" data-copy='git -C "$env:USERPROFILE\.gemini\config\plugins\tuanlee-9router-byom" pull'>Copy</button></div>
+      <h3 style="margin-top:22px">Hoặc copy thủ công</h3>
+      <p>Đích đến:</p>
+      <div class="cmd"><pre><span class="tgs"># thư mục đích</span>
+%USERPROFILE%\.gemini\config\plugins\tuanlee-9router-byom</pre><button class="cp" type="button" data-copy="%USERPROFILE%\.gemini\config\plugins\tuanlee-9router-byom">Copy</button></div>
+      <p>Nếu nhận thư mục qua file nén:</p>
+      <div class="cmd"><pre>$dest = "$env:USERPROFILE\.gemini\config\plugins"
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force</pre><button class="cp" type="button" data-copy='$dest = "$env:USERPROFILE\.gemini\config\plugins"
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>Copy</button></div>
+    </div>
+
+    <div class="callout">
+      <span class="lbl">Quan trọng</span>
+      <p>Restart Antigravity sau khi copy. Không restart thì skill <code>setup-9router-byom</code> chưa được nạp và agent sẽ không biết quy trình.</p>
+    </div>
+
+    <label class="check"><input type="checkbox" data-k="s1"><span>Đã copy thư mục plugin vào đúng chỗ và restart Antigravity</span></label>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">2</span> Cài 9Router và lấy 4 API key free</h2>
+    <p>Chuẩn bị: Node.js 18 trở lên và Python 3. Đây là phần duy nhất bắt buộc bạn tự làm, vì mỗi người phải tự đăng ký tài khoản free của mình.</p>
+
+    <div class="cmd"><pre><span class="tgs"># cài và chạy 9Router</span>
+npm install -g 9router
+9router</pre><button class="cp" type="button" data-copy="npm install -g 9router
+9router">Copy</button></div>
+
+    <p>Rồi mở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> và vào tab <strong>Providers</strong>.</p>
+
+    <h3>Bốn provider free cần bật</h3>
+
+    <div class="prov">
+      <div class="ic">OC</div>
+      <div>
+        <div class="nm">OpenCode Free <span class="pill ok">Có sẵn</span></div>
+        <div class="ds">Không cần API key. Mở provider và bấm <strong>Active All</strong> là xong.</div>
+      </div>
+    </div>
+
+    <div class="prov">
+      <div class="ic">NV</div>
+      <div>
+        <div class="nm">NVIDIA NIM <span class="pill fr">Free</span></div>
+        <div class="ds">Đăng ký tài khoản free tại <a href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">build.nvidia.com</a>, lấy API key, dán vào provider, bấm <strong>Active All</strong>.</div>
+      </div>
+    </div>
+
+    <div class="prov">
+      <div class="ic">OR</div>
+      <div>
+        <div class="nm">OpenRouter <span class="pill fr">Free</span></div>
+        <div class="ds">Lấy key tại <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a>. Free tier khoảng 200 request mỗi ngày, không cần thẻ. Dán key rồi bấm <strong>Active All</strong>.</div>
+      </div>
+    </div>
+
+    <div class="prov">
+      <div class="ic">CF</div>
+      <div>
+        <div class="nm">Cloudflare Workers AI <span class="pill fr">Free</span></div>
+        <div class="ds">Vào <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">dash.cloudflare.com</a>, tạo API Token có quyền Workers AI, lấy thêm Account ID, dán cả hai vào provider, bấm <strong>Active All</strong>.</div>
+      </div>
+    </div>
+
+    <h3>Kiểm tra lần cuối</h3>
+    <ul>
+      <li>Tab <strong>Endpoint &amp; Key</strong> phải có <strong>Default Key</strong> đang bật. Đây là key mà agy-byom sẽ dùng để gọi 9Router.</li>
+      <li>Mỗi provider sau khi bật phải hiện chữ <strong>Connected</strong> màu xanh.</li>
+    </ul>
+
+    <div class="callout stop">
+      <span class="lbl">Bảo mật</span>
+      <p>Không dán API key vào chat, không gửi cho người khác. Script setup đọc key trực tiếp từ SQLite cục bộ của 9Router, trong bộ nhớ, và không bao giờ in ra màn hình hay ghi vào log.</p>
+    </div>
+
+    <label class="check"><input type="checkbox" data-k="s2"><span>9Router đang chạy, 4 provider đã Connected, Default Key đang bật</span></label>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">3</span> Để Antigravity tự setup phần còn lại</h2>
+    <p>Mở Antigravity, dán câu này vào ô chat và gửi:</p>
+
+    <div class="prompt">Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi<button class="cp" type="button" data-copy="Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi">Copy</button></div>
+
+    <p>Agent sẽ chạy lần lượt:</p>
+    <ol>
+      <li>Dò môi trường bằng <code>preflight.py</code></li>
+      <li>Tạo hoặc cập nhật 3 combo, lọc bỏ model đã chết, backup SQLite trước khi ghi</li>
+      <li>Cài agy-byom nếu máy chưa có</li>
+      <li>Ghi provider <code>9router</code>, áp routing, đồng bộ sang Antigravity</li>
+      <li>Ghi <code>~/.config/opencode/opencode.jsonc</code></li>
+      <li>Test cả 3 combo và chạy <code>agy-byom doctor</code></li>
+    </ol>
+
+    <p class="note">Nếu bước nào cần bạn bấm, agent sẽ dừng lại và chỉ rõ phải làm gì. Không có thao tác nào động vào file cấu hình nội bộ của Antigravity.</p>
+
+    <label class="check"><input type="checkbox" data-k="s3"><span>Agent báo đã sync xong, không còn lỗi</span></label>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">4</span> Restart và chọn Executor Model</h2>
+    <p>Sau khi agent báo xong, restart Antigravity một lần rồi làm bước sau. Bước này bắt buộc làm tay.</p>
+
+    <div class="callout">
+      <span class="lbl">Đường dẫn</span>
+      <p><strong>Settings &rarr; Orchestrator Settings &rarr; mục Executor Model &rarr; chọn <code>[9Router] Vibe Coder</code></strong></p>
+    </div>
+
+    <p>Vì sao phải làm tay: Executor Model là trạng thái UI, không nằm trong file settings nào trên đĩa nên script không ghi được. Còn Orchestrator giữ nguyên model Gemini gốc, vì agy-byom chỉ gắn model bên ngoài vào danh sách Executor chứ không gắn vào Orchestrator.</p>
+
+    <label class="check"><input type="checkbox" data-k="s4"><span>Đã chọn [9Router] Vibe Coder làm Executor Model</span></label>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">5</span> Ba combo và chuỗi fallback</h2>
+    <p>Mỗi combo là một chuỗi dự phòng. Model đầu chết thì 9Router tự nhảy sang model kế tiếp, nên bạn không phải làm gì.</p>
+
+    <div class="combo">
+      <div class="hd"><span class="cn">vibe-architect</span><span class="pill fr">pro</span><span class="role">Suy luận sâu, lên plan, debug khó</span></div>
+      <ol>
+        <li><code>nvidia/nvidia/nemotron-3-ultra-550b-a55b</code></li>
+        <li><code>openrouter/nvidia/nemotron-3-ultra-550b-a55b:free</code></li>
+        <li><code>oc/deepseek-v4.1-flash-free</code></li>
+        <li><code>oc/nemotron-3.5-super-vl-free</code></li>
+        <li><code>cf/@cf/openai/gpt-oss-120b</code></li>
+      </ol>
+    </div>
+
+    <div class="combo">
+      <div class="hd"><span class="cn">vibe-coder</span><span class="pill ok">flash, mặc định</span><span class="role">Viết code chính và gọi tool</span></div>
+      <ol>
+        <li><code>oc/deepseek-v4.1-flash-free</code></li>
+        <li><code>oc/big-pickle</code></li>
+        <li><code>oc/mimo-v2.6-flash-free</code></li>
+        <li><code>nvidia/poolside/laguna-xs-2.1</code></li>
+        <li><code>openrouter/nvidia/nemotron-3.5-super-vl:free</code></li>
+        <li><code>cf/@cf/qwen/qwen3.8-27b</code></li>
+        <li><code>cf/@cf/qwen/qwen2.5-coder-32b-instruct</code></li>
+      </ol>
+    </div>
+
+    <div class="combo">
+      <div class="hd"><span class="cn">vibe-fast</span><span class="pill fr">flash_lite</span><span class="role">Đọc lướt, tóm tắt, commit, sub-agent</span></div>
+      <ol>
+        <li><code>nvidia/nvidia/nemotron-3.5-lightning-30b-a3b</code></li>
+        <li><code>oc/nemotron-3.5-lightning-free</code></li>
+        <li><code>oc/mimo-v2.6-flash-free</code></li>
+        <li><code>openrouter/nvidia/nemotron-3.5-lightning:free</code></li>
+        <li><code>nvidia/nvidia/nemotron-3.5-bolt-e4b</code></li>
+        <li><code>cf/@cf/openai/gpt-oss-20b</code></li>
+        <li><code>cf/@cf/meta/llama-4-scout-17b-16e-instruct</code></li>
+      </ol>
+    </div>
+
+    <h3>Câu lệnh dùng lại sau này</h3>
+    <div class="prompt">Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom<button class="cp" type="button" data-copy="Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom">Copy</button></div>
+    <div class="prompt">Cập nhật lại 3 combo 9Router dựa trên các provider đang bật<button class="cp" type="button" data-copy="Cập nhật lại 3 combo 9Router dựa trên các provider đang bật">Copy</button></div>
+  </section>
+
+  <section id="faq">
+    <h2><span class="num">?</span> Xử lý sự cố</h2>
+
+    <details>
+      <summary>Không thấy [9Router] Vibe Coder trong Executor Model</summary>
+      <div class="body">
+        <p>Đã restart Antigravity chưa. Nếu restart rồi vẫn không thấy, chạy <code>agy-byom doctor</code> để xem trạng thái sync giữa gateway và IDE. Khi báo <code>inSync=true</code> thì danh sách model mới được cập nhật.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Combo báo 0 live models</summary>
+      <div class="body">
+        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không, và trong từng provider đã bấm <strong>Active All</strong> chưa. Script setup cố tình dừng lại thay vì ghi một combo rỗng, nên bạn cứ bật provider rồi chạy lại.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Phản hồi chậm hoặc timeout</summary>
+      <div class="body">
+        <p>Free tier đôi lúc nghẽn, nhất là giờ cao điểm. 9Router sẽ tự fallback sang model kế tiếp. Cần nhanh hơn thì đổi tạm Executor Model sang <code>[9Router] Vibe Fast</code>, hoặc bỏ bớt provider đang chậm khỏi đầu chuỗi.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Muốn khôi phục database 9Router</summary>
+      <div class="body">
+        <p>Mỗi lần script ghi đều tạo bản backup trước, nằm trong <code>~/.9router/db/backups/</code>. Tắt 9Router, copy bản backup đè lên <code>~/.9router/db/data.sqlite</code>, rồi bật lại. Nhớ xóa các file <code>data.sqlite-wal</code> và <code>data.sqlite-shm</code> đi kèm trước khi khôi phục.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Muốn chuyển toàn bộ sang máy khác</summary>
+      <div class="body">
+        <p>Copy thư mục <code>~/.gemini/config/plugins/tuanlee-9router-byom</code> sang máy mới, restart Antigravity, rồi bảo agent chạy lại câu setup. Phần 9Router và API key vẫn phải làm tay trên máy mới vì key là của riêng bạn.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="fl">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <rect x="14" y="14" width="100" height="100" rx="24" fill="#0F172A"/>
+        <circle cx="64" cy="64" r="16" fill="#F97316"/>
+        <g fill="#0F172A">
+          <rect x="55.2" y="56.6" width="11.6" height="2.9" rx="1.45"/><rect x="59.55" y="56.6" width="2.9" height="14.8" rx="1.45"/>
+          <rect x="69.3" y="56.6" width="2.9" height="12.1" rx="1.45"/><rect x="69.3" y="65.8" width="9.2" height="2.9" rx="1.45"/>
+        </g>
+      </svg>
+      <span>Đóng gói bởi <strong style="color:var(--fg2)">TuanLee</strong></span>
+    </div>
+    <a href="https://github.com/tuanlee-tech/9router-byom" target="_blank" rel="noopener noreferrer">github.com/tuanlee-tech/9router-byom</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function ls(key, val) {
+    try {
+      if (val === undefined) { return localStorage.getItem(key); }
+      localStorage.setItem(key, val);
+    } catch (e) { return null; }
+  }
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var themeIco = document.getElementById("themeIco");
+  var themeLbl = document.getElementById("themeLbl");
+
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeIco.textContent = t === "dark" ? "\u263C" : "\u263E";
+    themeLbl.textContent = t === "dark" ? "Sáng" : "Tối";
+  }
+
+  applyTheme(ls("tl-theme") === "light" ? "light" : "dark");
+
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    ls("tl-theme", next);
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-k]"));
+  var pctEl = document.getElementById("pct");
+  var cntEl = document.getElementById("cnt");
+  var bar = document.getElementById("progress");
+
+  function paint() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var total = boxes.length || 1;
+    var p = Math.round((done / total) * 100);
+    pctEl.textContent = p + "%";
+    cntEl.textContent = "(" + done + "/" + total + " bước)";
+    bar.style.width = p + "%";
+  }
+
+  boxes.forEach(function (b) {
+    b.checked = ls("tl-" + b.dataset.k) === "1";
+    b.addEventListener("change", function () {
+      ls("tl-" + b.dataset.k, b.checked ? "1" : "0");
+      paint();
+    });
+  });
+  paint();
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("button.cp"), function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.dataset.copy || "";
+      var mark = function (ok) {
+        var old = btn.textContent;
+        btn.textContent = ok ? "Đã copy" : "Lỗi";
+        btn.classList.toggle("done", ok);
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove("done");
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { mark(true); }, function () { mark(fallbackCopy(text)); });
+      } else {
+        mark(fallbackCopy(text));
+      }
+    });
+  });
+
+  var tabs = {
+    unix: { tab: document.getElementById("tab-unix"), panel: document.getElementById("os-unix") },
+    win: { tab: document.getElementById("tab-win"), panel: document.getElementById("os-win") }
+  };
+
+  function sel(name) {
+    Object.keys(tabs).forEach(function (k) {
+      var on = k === name;
+      tabs[k].tab.setAttribute("aria-selected", on ? "true" : "false");
+      tabs[k].panel.hidden = !on;
+    });
+    ls("tl-os", name);
+  }
+
+  tabs.unix.tab.addEventListener("click", function () { sel("unix"); });
+  tabs.win.tab.addEventListener("click", function () { sel("win"); });
+  sel(ls("tl-os") === "win" ? "win" : "unix");
+})();
+</script>
+</body>
+</html>
