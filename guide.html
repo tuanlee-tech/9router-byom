@@ -189,7 +189,7 @@
       </div>
     </div>
 
-    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.3</span></h1>
+    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.4</span></h1>
     <p class="lead">Chạy ngay với <strong>OpenCode Free (0 API key)</strong> qua gateway cục bộ trong ~2 phút. Cài plugin một lần rồi gõ slash command <code>/9r-setup</code> — agent <strong>tự cài &amp; khởi chạy 9Router</strong>, cài <code>agy-byom</code> và cấu hình đủ 3 combo cho bạn.</p>
 
     <div class="badges">
@@ -325,7 +325,7 @@ Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>C
 
     <div class="callout">
       <span class="lbl">Quan trọng</span>
-      <p>Restart Antigravity sau khi copy. Không restart thì bộ slash command <code>/9r-setup</code>, <code>/9r-start</code>, <code>/9r-rebuild</code>, <code>/9r-status</code> chưa được nạp vào menu gợi ý.</p>
+      <p>Restart Antigravity sau khi copy. Không restart thì bộ slash command <code>/9r-setup</code>, <code>/9r-start</code>, <code>/9r-env</code>, <code>/9r-rebuild</code>, <code>/9r-status</code> chưa được nạp vào menu gợi ý.</p>
     </div>
 
     <label class="check"><input type="checkbox" data-k="s1"><span>Đã copy thư mục plugin vào đúng chỗ và restart Antigravity</span></label>
@@ -413,8 +413,9 @@ Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>C
     <div class="callout stop">
       <span class="lbl">Lưu ý riêng cho Windows (bắt buộc đọc nếu không thấy model)</span>
       <p><strong>Nguyên nhân:</strong> Trên Windows, <code>agy-byom</code> nạp biến môi trường (<code>CLOUD_CODE_URL=http://127.0.0.1:24180</code>, <code>GOOGLE_GEMINI_BASE_URL</code>, <code>AICODE_ENDPOINT_URL</code>) thông qua file <code>%APPDATA%\agy-byom\launch-antigravity.cmd</code>. Nếu bạn mở Antigravity bằng icon Start Menu / Taskbar thông thường, các biến này không được truyền nên dù BYOM Studio báo đèn xanh thì danh sách Executor Model vẫn không hiện <code>[9Router]</code>.</p>
-      <p style="margin-top:8px"><strong>Cách 1 &mdash; Mở bình thường rồi gõ <code>/9r-start</code> (Khuyên dùng):</strong> Cứ mở Antigravity từ icon bình thường, gõ <code>/9r-start</code> trong ô chat &rarr; agent tự bật ngầm 9Router + agy-byom và tự đóng/mở lại Antigravity qua <code>launch-antigravity.cmd</code> (~3 giây).</p>
-      <p style="margin-top:8px"><strong>Cách 2 &mdash; Chạy tay <code>launch-antigravity.cmd</code>:</strong> Đóng Antigravity rồi chạy trực tiếp file launcher của <code>agy-byom</code>:</p>
+      <p style="margin-top:8px"><strong>Cách 1 (Máy cá nhân &mdash; Khuyên dùng): Bật cố định một lần bằng <code>/9r-env</code>:</strong> Lưu cố định 3 biến cấp User để từ lần sau mở Antigravity bằng icon bình thường có luôn <code>[9Router]</code>, không tốn token chạy <code>/9r-start</code> mỗi phiên. Nếu bật gặp lỗi, skill tự động fallback sang <code>/9r-start</code>; có thể tắt bất kỳ lúc nào bằng <code>/9r-env</code> kèm yêu cầu tắt.</p>
+      <p style="margin-top:8px"><strong>Cách 2 (Máy công ty): Mở bình thường rồi gõ <code>/9r-start</code>:</strong> Không ghi Registry User; agent tự bật ngầm 9Router + agy-byom và tự đóng/mở lại Antigravity qua <code>launch-antigravity.cmd</code> sau ~3 giây.</p>
+      <p style="margin-top:8px"><strong>Cách 3 (Chạy tay): <code>launch-antigravity.cmd</code>:</strong> Đóng Antigravity rồi chạy trực tiếp file launcher của <code>agy-byom</code>:</p>
       <div class="cmd" style="margin-bottom:0"><pre>&amp; "$env:APPDATA\agy-byom\launch-antigravity.cmd"</pre><button class="cp" type="button" data-copy='&amp; "$env:APPDATA\agy-byom\launch-antigravity.cmd"'>Copy</button></div>
     </div>
 
@@ -473,6 +474,7 @@ Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>C
     <h3>Bộ cheat code <code>/9r-*</code></h3>
     <div class="prompt"><strong>/9r-setup</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Tự cài &amp; khởi chạy 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key)</span><button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
     <div class="prompt"><strong>/9r-start</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Bật ngầm 9Router + agy-byom &amp; tự relaunch Antigravity qua <code>launch-antigravity.cmd</code> (Windows)</span><button class="cp" type="button" data-copy="/9r-start">Copy</button></div>
+    <div class="prompt"><strong>/9r-env</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Bật/tắt biến môi trường BYOM cố định cấp User cho máy cá nhân (tự fallback sang <code>/9r-start</code> nếu lỗi)</span><button class="cp" type="button" data-copy="/9r-env">Copy</button></div>
     <div class="prompt"><strong>/9r-rebuild</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Quét model sống &amp; tạo lại 3 combo (khi thêm key mới hoặc OpenCode đổi list)</span><button class="cp" type="button" data-copy="/9r-rebuild">Copy</button></div>
     <div class="prompt"><strong>/9r-status</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Kiểm tra nhanh trạng thái 9Router, agy-byom &amp; model sống/chết (read-only)</span><button class="cp" type="button" data-copy="/9r-status">Copy</button></div>
   </section>
