@@ -1,11 +1,11 @@
 ---
-name: setup-9router-byom
-description: Set up a local 9Router proxy with OpenCode Free (zero API keys needed) as Antigravity's model backend through agy-byom, creating the 3 Vibe combos (vibe-architect / vibe-coder / vibe-fast) plus the matching OpenCode config, with optional expansion later via rebuild-9router-combos. Use when the user says "setup 9Router", "cài 9router + agy-byom", "kết nối 9router với antigravity", "tạo combo vibe", or asks to move this whole setup to a new machine.
+name: 9r-setup
+description: Trigger on /9r-setup or when the user says "setup 9Router", "cài 9router + agy-byom", "kết nối 9router với antigravity", "tạo combo vibe", or asks to move this setup to a new machine. Sets up a local 9Router proxy with OpenCode Free (zero API keys needed) as Antigravity's model backend through agy-byom, creating the 3 Vibe combos (vibe-architect / vibe-coder / vibe-fast) plus the matching OpenCode config, with optional expansion later via /9r-rebuild.
 ---
 
-# Setup 9Router + agy-byom
+# Setup 9Router + agy-byom (`/9r-setup`)
 
-Automates everything scriptable. By default it uses **OpenCode Free only (zero API keys required)** so new machines are ready in minutes, and you can optionally expand to extra providers anytime later with `rebuild-9router-combos`. Stops and asks the user for the two steps that cannot be scripted.
+Automates everything scriptable. By default it uses **OpenCode Free only (zero API keys required)** so new machines are ready in minutes, and you can optionally expand to extra providers anytime later with `/9r-rebuild`. Stops and asks the user for the two steps that cannot be scripted.
 
 Scripts live next to this file in `scripts/`. All are Python 3 stdlib only. None of them ever prints an API key.
 
@@ -32,7 +32,7 @@ Otherwise **stop and guide the user**. Give them this checklist in their own lan
    - or Docker per the project README
 2. In **Providers → OpenCode Free**, click **Active All** (zero API keys needed).
 3. Confirm **Endpoint & Key** shows an active Default Key.
-4. *(Optional)* Extra free-tier providers (NVIDIA NIM, OpenRouter, Cloudflare Workers AI, etc.) are **not required** right now. They can add extra keys anytime later and ask the agent to rebuild the 3 combos with the `rebuild-9router-combos` skill.
+4. *(Optional)* Extra free-tier providers (NVIDIA NIM, OpenRouter, Cloudflare Workers AI, etc.) are **not required** right now. They can add extra keys anytime later and run `/9r-rebuild`.
 
 Then ask the user to reply when done, and re-run `preflight.py` before continuing.
 
@@ -54,7 +54,7 @@ python3 scripts/setup_9router_combos.py
 
 The script backs up the DB to `~/.9router/db/backups/` before writing, then upserts the three combos by name.
 
-If the user already connected extra providers (e.g. NVIDIA NIM, OpenRouter, Cloudflare) and wants multi-provider fallback ordering across all live providers, suggest running the `rebuild-9router-combos` skill after setup completes.
+If the user already connected extra providers (e.g. NVIDIA NIM, OpenRouter, Cloudflare) and wants multi-provider fallback ordering across all live providers, suggest running `/9r-rebuild` after setup completes.
 
 ### Step 4 - agy-byom (auto)
 

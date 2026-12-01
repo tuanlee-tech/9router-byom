@@ -1,8 +1,16 @@
-# TuanLee 9Router + BYOM (v2.0.0)
+# TuanLee 9Router + BYOM (v2.1.0)
 
-Cài plugin này trên máy mới, chỉ cần **OpenCode Free (0 API key)** là chạy được ngay trong ~2 phút, rồi bảo Antigravity: **"Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi"**.
+Cài plugin này trên máy mới, chỉ cần **OpenCode Free (0 API key)** là chạy được ngay trong ~2 phút, rồi gõ cheat code **`/9r-setup`** trong Antigravity.
 
-Về sau nếu OpenCode Free xoay vòng model hoặc bạn muốn thêm API key của NVIDIA NIM, OpenRouter, Cloudflare Workers AI..., chỉ cần gọi skill **`rebuild-9router-combos`** để agent quét lại model sống và sắp xếp lại 3 combo tối ưu hơn.
+Gõ **`/9r`** trong ô chat Antigravity, menu gợi ý sẽ hiện ngay 3 lệnh nhanh (câu tiếng Việt tự nhiên vẫn hoạt động bình thường):
+
+## Slash Command (Cheat Codes)
+
+| Lệnh | Công dụng |
+|---|---|
+| `/9r-setup` | Cài toàn bộ 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key) |
+| `/9r-rebuild` | Quét model sống & tạo lại 3 combo khi thêm API key mới hoặc OpenCode đổi list model |
+| `/9r-status` | Kiểm tra nhanh trạng thái 9Router, agy-byom & model sống/chết trong 3 combo |
 
 Mở [guide.html](guide.html) bằng trình duyệt để xem hướng dẫn đầy đủ có sơ đồ, hoặc gửi file đó kèm thư mục plugin này cho người khác.
 
@@ -28,7 +36,7 @@ Cập nhật về sau:
 git -C ~/.gemini/config/plugins/tuanlee-9router-byom pull
 ```
 
-Sau khi clone, restart Antigravity một lần rồi mở `guide.html` bằng trình duyệt để làm theo từng bước.
+Sau khi clone, restart Antigravity một lần để nạp các slash command `/9r-*`, rồi mở `guide.html` bằng trình duyệt nếu cần xem hướng dẫn trực quan.
 
 ## Kiến trúc
 
@@ -43,21 +51,22 @@ agy-byom (:24180)  ->  3 model combo (vibe-architect / vibe-coder / vibe-fast)
 
 ## Tự động hoàn toàn
 
-| Việc | Script / Skill |
+| Việc | Script / Slash Command |
 |---|---|
-| Dò môi trường (9Router, OpenCode Free, agy-byom, OpenCode) | `setup-9router-byom/scripts/preflight.py` |
-| Tạo/cập nhật 3 combo mặc định từ OpenCode Free (tự lọc model chết & bổ sung) | `setup-9router-byom/scripts/setup_9router_combos.py` |
-| Cài đặt provider `9router` + routing trong agy-byom, sync sang Antigravity | `setup-9router-byom/scripts/setup_byom_and_opencode.py` |
-| Ghi/cập nhật `~/.config/opencode/opencode.jsonc` | `setup-9router-byom/scripts/setup_byom_and_opencode.py` |
-| Cài agy-byom nếu thiếu | `get.sh` / `get.ps1` (agent chạy) |
-| Quét mọi model sống trên các provider đang bật để rebuild 3 combo | `rebuild-9router-combos` (`inspect_models.py` + `apply_combos.py`) |
+| Dò môi trường (9Router, OpenCode Free, agy-byom, OpenCode) | `skills/9r-setup/scripts/preflight.py` (`/9r-setup`, `/9r-status`) |
+| Tạo/cập nhật 3 combo mặc định từ OpenCode Free (tự lọc model chết & bổ sung) | `skills/9r-setup/scripts/setup_9router_combos.py` (`/9r-setup`) |
+| Cài đặt provider `9router` + routing trong agy-byom, sync sang Antigravity | `skills/9r-setup/scripts/setup_byom_and_opencode.py` (`/9r-setup`) |
+| Ghi/cập nhật `~/.config/opencode/opencode.jsonc` | `skills/9r-setup/scripts/setup_byom_and_opencode.py` (`/9r-setup`) |
+| Cài agy-byom nếu thiếu | `get.sh` / `get.ps1` (agent chạy trong `/9r-setup`) |
+| Quét mọi model sống trên các provider đang bật để rebuild 3 combo | `/9r-rebuild` (`skills/9r-rebuild/scripts/inspect_models.py` + `apply_combos.py`) |
+| Kiểm tra nhanh sức khoẻ hệ thống & model alive/dead (read-only) | `/9r-status` (`skills/9r-status/SKILL.md`) |
 
 ## Phải làm tay
 
 1. **Cài 9Router** (`npm install -g 9router && 9router`) và mở `http://localhost:20128/`.
 2. Trong **Providers → OpenCode Free**, bấm **Active All** (không cần API key), rồi kiểm tra **Endpoint & Key** có Default Key đang bật.
-   *(Tuỳ chọn sau này: muốn tăng quota có thể kết nối thêm NVIDIA NIM / OpenRouter / Cloudflare Workers AI bất kỳ lúc nào rồi chạy lại combo).*
-3. **Restart Antigravity** một lần sau khi agent sync xong.
+   *(Tuỳ chọn sau này: muốn tăng quota có thể kết nối thêm NVIDIA NIM / OpenRouter / Cloudflare Workers AI bất kỳ lúc nào rồi chạy `/9r-rebuild`).*
+3. **Restart Antigravity** một lần sau khi `/9r-setup` sync xong.
 4. **Settings → Orchestrator Settings → Executor Model → `[9Router] Vibe Coder`**.
 
 Bước 3 và 4 không script được: Executor Model là UI state, không nằm trong file settings nào.
@@ -72,13 +81,15 @@ Bước 3 và 4 không script được: Executor Model là UI state, không nằ
 
 Mỗi combo là một fallback chain tự nhảy sang model kế tiếp khi model trước chết hoặc nghẽn. Nếu OpenCode xoay vòng model khiến combo mặc định còn dưới 2 model sống, script tự chọn model OpenCode Free phù hợp nhất để bổ sung.
 
-## Tái tạo / Cập nhật combo về sau (`rebuild-9router-combos`)
+## Dùng cheat code `/9r-*` hằng ngày
 
-Khi bạn thêm API key / provider mới hoặc khi OpenCode đổi danh sách model free, chỉ cần chat với Antigravity một trong các câu sau (không cần restart Antigravity):
+Gõ `/9r` để chọn nhanh trong Antigravity (không cần restart Antigravity khi rebuild combo):
 
-- **Thêm provider/API key mới:** `"Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi"`
-- **OpenCode đổi list model:** `"OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi"`
-- **Kiểm tra & đồng bộ:** `"Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom"`
+- **`/9r-setup`** — Setup trọn gói lần đầu trên máy mới (hoặc đồng bộ lại từ đầu).
+- **`/9r-rebuild`** — Dùng khi vừa thêm API key / provider mới hoặc OpenCode vừa đổi danh sách model free.
+- **`/9r-status`** — Kiểm tra nhanh xem 9Router, agy-byom và 3 combo có model nào bị chết không.
+
+*(Các câu tiếng Việt tự nhiên như `"Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi"` vẫn kích hoạt đúng skill như bình thường.)*
 
 ## Chuyển sang máy khác
 

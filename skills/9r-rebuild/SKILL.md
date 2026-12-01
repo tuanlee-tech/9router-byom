@@ -1,9 +1,9 @@
 ---
-name: rebuild-9router-combos
-description: Inspect live models across all active 9Router providers and rebuild the 3 Vibe combos (vibe-architect / vibe-coder / vibe-fast) with an optimal fallback order. Trigger when the user adds a new provider/API key to 9Router, when OpenCode Free rotates its free-tier models, when combos have dead models, or when the user asks to rebuild/update/refresh 9Router combos ("tạo lại combo", "cập nhật combo 9router", "rebuild combo", "thêm provider mới vào combo", "opencode đổi model").
+name: 9r-rebuild
+description: Trigger on /9r-rebuild or when the user adds a new provider/API key to 9Router, when OpenCode Free rotates its free-tier models, when combos have dead models, or when the user asks to rebuild/update/refresh 9Router combos ("tạo lại combo", "cập nhật combo 9router", "rebuild combo", "thêm provider mới vào combo", "opencode đổi model"). Inspects live models across all active 9Router providers and rebuilds the 3 Vibe combos (vibe-architect / vibe-coder / vibe-fast) with an optimal fallback order.
 ---
 
-# Tái tạo / Cập nhật Combo 9Router
+# Tái tạo / Cập nhật Combo 9Router (`/9r-rebuild`)
 
 Skill này giúp **kiểm tra toàn bộ model đang sống** trên tất cả provider đã kết nối trong 9Router và **tái cấu trúc lại 3 combo** (`vibe-architect`, `vibe-coder`, `vibe-fast`) với thứ tự fallback tối ưu nhất.
 
@@ -79,7 +79,7 @@ python3 scripts/apply_combos.py --plan-json '<plan JSON đã xác nhận>'
 ```
 
 Nếu user có thêm combo Claude giả cũ muốn xóa gọn, thêm `--prune-fake-claude`.
-Nếu user yêu cầu sync/test lại qua gateway `agy-byom` và `opencode.jsonc`, thêm `--sync-byom` (script sẽ tự gọi `../setup-9router-byom/scripts/setup_byom_and_opencode.py` để giữ nguyên API key hợp lệ):
+Nếu user yêu cầu sync/test lại qua gateway `agy-byom` và `opencode.jsonc`, thêm `--sync-byom` (script sẽ tự gọi `../9r-setup/scripts/setup_byom_and_opencode.py` để giữ nguyên API key hợp lệ):
 
 ```bash
 python3 scripts/apply_combos.py --sync-byom --plan-json '<plan JSON đã xác nhận>'

@@ -189,14 +189,14 @@
       </div>
     </div>
 
-    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.0</span></h1>
-    <p class="lead">Chạy ngay với <strong>OpenCode Free (0 API key)</strong> qua gateway cục bộ trong ~2 phút. Cài một lần để agent tự setup toàn bộ, và có sẵn skill tự rebuild 3 combo khi bạn thêm API key mới hoặc OpenCode xoay vòng model.</p>
+    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.1</span></h1>
+    <p class="lead">Chạy ngay với <strong>OpenCode Free (0 API key)</strong> qua gateway cục bộ trong ~2 phút. Cài một lần rồi gõ slash command <code>/9r-setup</code> để agent tự làm phần còn lại, kèm bộ cheat code <code>/9r-*</code> để kiểm tra và rebuild combo bất kỳ lúc nào.</p>
 
     <div class="badges">
+      <span class="badge hot">Slash /9r-*</span>
       <span class="badge hot">0 API Key mặc định</span>
       <span class="badge hot">OpenCode Free</span>
-      <span class="badge hot">3 Combo Fallback</span>
-      <span class="badge">Tự rebuild combo</span>
+      <span class="badge">3 Combo Fallback</span>
       <span class="badge">Linux / macOS / Windows</span>
       <span class="badge">~2&ndash;5 phút</span>
     </div>
@@ -325,7 +325,7 @@ Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>C
 
     <div class="callout">
       <span class="lbl">Quan trọng</span>
-      <p>Restart Antigravity sau khi copy. Không restart thì skill <code>setup-9router-byom</code> chưa được nạp và agent sẽ không biết quy trình.</p>
+      <p>Restart Antigravity sau khi copy. Không restart thì bộ slash command <code>/9r-setup</code>, <code>/9r-rebuild</code>, <code>/9r-status</code> chưa được nạp vào menu gợi ý.</p>
     </div>
 
     <label class="check"><input type="checkbox" data-k="s1"><span>Đã copy thư mục plugin vào đúng chỗ và restart Antigravity</span></label>
@@ -355,7 +355,7 @@ npm install -g 9router
     <details>
       <summary>Tuỳ chọn: Thêm provider free khác nếu muốn tăng quota (có thể làm sau)</summary>
       <div class="body">
-        <p style="margin-bottom:10px">Bạn hoàn toàn có thể bỏ qua phần này lúc cài đặt ban đầu. Khi nào dùng nhiều và muốn tăng quota hoặc dự phòng đa nguồn, chỉ cần gắn thêm các key miễn phí dưới đây rồi bảo agent chạy skill <code>rebuild-9router-combos</code>:</p>
+        <p style="margin-bottom:10px">Bạn hoàn toàn có thể bỏ qua phần này lúc cài đặt ban đầu. Khi nào dùng nhiều và muốn tăng quota hoặc dự phòng đa nguồn, chỉ cần gắn thêm các key miễn phí dưới đây rồi gõ cheat code <code>/9r-rebuild</code>:</p>
 
         <div class="prov">
           <div class="ic">NV</div>
@@ -399,9 +399,10 @@ npm install -g 9router
 
   <section id="s3">
     <h2><span class="num">3</span> Để Antigravity tự setup phần còn lại</h2>
-    <p>Mở Antigravity, dán câu này vào ô chat và gửi:</p>
+    <p>Mở Antigravity, gõ <code>/9r</code> trong ô chat để chọn nhanh (hoặc bấm Copy bên phải) và gửi lệnh:</p>
 
-    <div class="prompt">Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi<button class="cp" type="button" data-copy="Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi">Copy</button></div>
+    <div class="prompt">/9r-setup<button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
+    <p class="note">Hoặc nói tự nhiên: <code>Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi</code></p>
 
     <p>Agent sẽ chạy lần lượt:</p>
     <ol>
@@ -474,24 +475,24 @@ npm install -g 9router
   </section>
 
   <section id="s6">
-    <h2><span class="num">6</span> Tái tạo / Cập nhật combo khi thêm key hoặc đổi model</h2>
-    <p>Plugin có sẵn skill <code>rebuild-9router-combos</code> cho hai tình huống hay gặp về sau. Khi rebuild combo, <strong>không cần restart Antigravity</strong> vì 3 tên combo vẫn giữ nguyên.</p>
+    <h2><span class="num">6</span> Tái tạo / Cập nhật &amp; Kiểm tra combo bằng Slash Command</h2>
+    <p>Gõ <code>/9r</code> trong ô chat Antigravity để gọi nhanh các cheat code bên dưới. Khi rebuild combo, <strong>không cần restart Antigravity</strong> vì 3 tên combo vẫn giữ nguyên.</p>
 
     <div class="grid2" style="margin-bottom:14px">
       <div class="card">
         <h4><span class="dot g"></span> Khi thêm provider / API key mới</h4>
-        <p style="font-size:13.5px;margin:0">Bạn vừa gắn NVIDIA NIM, OpenRouter, Cloudflare... vào 9Router? Agent sẽ quét toàn bộ model sống, xen kẽ các provider trong chuỗi fallback để tránh rate limit của một nguồn.</p>
+        <p style="font-size:13.5px;margin:0">Bạn vừa gắn NVIDIA NIM, OpenRouter, Cloudflare... vào 9Router? Gõ <code>/9r-rebuild</code> để agent quét toàn bộ model sống và xen kẽ các provider trong chuỗi fallback.</p>
       </div>
       <div class="card">
         <h4><span class="dot o"></span> Khi OpenCode Free đổi list model</h4>
-        <p style="font-size:13.5px;margin:0">OpenCode thường xuyên xoay vòng model free. Agent sẽ lọc bỏ model đã chết, chấm điểm khả năng tool/reasoning/context của model mới và sắp xếp lại ngay.</p>
+        <p style="font-size:13.5px;margin:0">OpenCode thường xuyên xoay vòng model free. Gõ <code>/9r-rebuild</code> để lọc bỏ model đã chết và sắp xếp lại model mới; hoặc gõ <code>/9r-status</code> để kiểm tra nhanh tình trạng sống/chết.</p>
       </div>
     </div>
 
-    <h3>Câu lệnh dùng lại trong Antigravity</h3>
-    <div class="prompt">Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi<button class="cp" type="button" data-copy="Tôi vừa thêm provider/API key mới vào 9Router, tạo lại 3 combo giúp tôi">Copy</button></div>
-    <div class="prompt">OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi<button class="cp" type="button" data-copy="OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi">Copy</button></div>
-    <div class="prompt">Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom<button class="cp" type="button" data-copy="Kiểm tra trạng thái 9Router và đồng bộ lại 3 combo sang agy-byom">Copy</button></div>
+    <h3>Bộ cheat code <code>/9r-*</code></h3>
+    <div class="prompt"><strong>/9r-setup</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Cài toàn bộ 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key)</span><button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
+    <div class="prompt"><strong>/9r-rebuild</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Quét model sống &amp; tạo lại 3 combo (khi thêm key mới hoặc OpenCode đổi list)</span><button class="cp" type="button" data-copy="/9r-rebuild">Copy</button></div>
+    <div class="prompt"><strong>/9r-status</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Kiểm tra nhanh trạng thái 9Router, agy-byom &amp; model sống/chết (read-only)</span><button class="cp" type="button" data-copy="/9r-status">Copy</button></div>
   </section>
 
   <section id="faq">
@@ -500,21 +501,21 @@ npm install -g 9router
     <details>
       <summary>Không thấy [9Router] Vibe Coder trong Executor Model</summary>
       <div class="body">
-        <p>Đã restart Antigravity chưa. Nếu restart rồi vẫn không thấy, chạy <code>agy-byom doctor</code> để xem trạng thái sync giữa gateway và IDE. Khi báo <code>inSync=true</code> thì danh sách model mới được cập nhật.</p>
+        <p>Đã restart Antigravity chưa. Nếu restart rồi vẫn không thấy, chạy <code>agy-byom doctor</code> (hoặc gõ <code>/9r-status</code>) để xem trạng thái sync giữa gateway và IDE. Khi báo <code>inSync=true</code> thì danh sách model mới được cập nhật.</p>
       </div>
     </details>
 
     <details>
       <summary>Combo báo 0 live models hoặc OpenCode vừa đổi danh sách model</summary>
       <div class="body">
-        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không, và trong <strong>OpenCode Free</strong> đã bấm <strong>Active All</strong> chưa. Nếu OpenCode vừa đổi list model free, hãy chạy câu <code>OpenCode vừa đổi list model free, cập nhật lại 3 combo giúp tôi</code> để agent quét lại danh sách mới.</p>
+        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không, và trong <strong>OpenCode Free</strong> đã bấm <strong>Active All</strong> chưa. Nếu OpenCode vừa đổi list model free, chỉ cần gõ <code>/9r-rebuild</code> để agent quét lại danh sách mới.</p>
       </div>
     </details>
 
     <details>
       <summary>Phản hồi chậm hoặc bị giới hạn tốc độ</summary>
       <div class="body">
-        <p>Free tier đôi lúc nghẽn vào giờ cao điểm. 9Router sẽ tự fallback sang model kế tiếp. Nếu cần thêm hạn mức và tốc độ ổn định hơn, bạn có thể thêm key free từ NVIDIA NIM, OpenRouter hoặc Cloudflare Workers AI vào 9Router rồi bảo agent chạy skill <code>rebuild-9router-combos</code>.</p>
+        <p>Free tier đôi lúc nghẽn vào giờ cao điểm. 9Router sẽ tự fallback sang model kế tiếp. Nếu cần thêm hạn mức và tốc độ ổn định hơn, bạn có thể thêm key free từ NVIDIA NIM, OpenRouter hoặc Cloudflare Workers AI vào 9Router rồi gõ <code>/9r-rebuild</code>.</p>
       </div>
     </details>
 

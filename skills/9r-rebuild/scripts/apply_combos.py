@@ -193,7 +193,7 @@ def main():
 
     if a.sync_byom:
         sync_script = os.path.abspath(
-            os.path.join(os.path.dirname(__file__), "..", "..", "setup-9router-byom", "scripts", "setup_byom_and_opencode.py")
+            os.path.join(os.path.dirname(__file__), "..", "..", "9r-setup", "scripts", "setup_byom_and_opencode.py")
         )
         if not os.path.exists(sync_script):
             results["byomSyncError"] = f"Sync script not found: {sync_script}"

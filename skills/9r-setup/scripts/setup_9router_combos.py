@@ -222,7 +222,7 @@ def main():
         "dryRun": a.dry_run,
         "liveModelCount": len(live_set),
         "autoSupplemented": {k: v for k, v in auto_supplemented.items() if v},
-        "note": "Auto-supplement triggered for combos with insufficient live OC models. Use rebuild-9router-combos skill for refined multi-provider ordering." if any(auto_supplemented.values()) else None,
+        "note": "Auto-supplement triggered for combos with insufficient live OC models. Use /9r-rebuild for refined multi-provider ordering." if any(auto_supplemented.values()) else None,
         "combos": combo_details,
     }
 
