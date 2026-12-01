@@ -11,8 +11,28 @@ import sqlite3
 import sys
 import urllib.request
 
-DB = os.path.expanduser("~/.9router/db/data.sqlite")
-BYOM_CFG = os.path.expanduser("~/.config/agy-byom/config.json")
+def _resolve_9router_db():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            cand = os.path.join(appdata, "9router", "db", "data.sqlite")
+            if os.path.exists(cand):
+                return cand
+    return os.path.expanduser("~/.9router/db/data.sqlite")
+
+
+def _resolve_byom_cfg():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            cand = os.path.join(appdata, "agy-byom", "config.json")
+            if os.path.exists(cand):
+                return cand
+    return os.path.expanduser("~/.config/agy-byom/config.json")
+
+
+DB = _resolve_9router_db()
+BYOM_CFG = _resolve_byom_cfg()
 OC_CFG = os.path.expanduser("~/.config/opencode/opencode.jsonc")
 
 MODELS = [

@@ -60,7 +60,7 @@ Dry run first, show the user which models are `included`, which were `skipped`, 
 python3 scripts/setup_9router_combos.py --dry-run
 ```
 
-`setup_9router_combos.py` builds the 3 default OpenCode-Free combos (`DEFAULT_OC_COMBOS`), automatically filters out dead/rotated models against live `/v1/models`, and auto-supplements from live eligible OpenCode Free models if OpenCode rotated its free list so a combo drops below 2 live models.
+`setup_9router_combos.py` automatically registers the 10 OpenCode Free suggested models into 9Router (`kv` `customModels`), builds the 3 default OpenCode-Free combos (`DEFAULT_OC_COMBOS`), filters out dead/rotated models against live `/v1/models`, and auto-supplements if needed. On Windows, scripts automatically detect `%APPDATA%\9router\db\data.sqlite` and `%APPDATA%\agy-byom\config.json` (and `~/.9router` / `~/.config/agy-byom` on Ubuntu/Linux/macOS).
 
 If the plan looks right, apply it. Add `--prune-fake-claude` only when the user confirms they no longer need the old duplicate Claude-named combos (they existed to spoof model IDs for Claude Desktop):
 
@@ -82,11 +82,11 @@ curl -fsSL https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.sh | b
 ```
 
 ```powershell
-# Windows
+# Windows (if PowerShell 5.1 treats SHA256SUMS.txt as byte[], decode as text when verifying SHA-256)
 irm https://raw.githubusercontent.com/minhdevtry/agy-byom/main/get.ps1 | iex
 ```
 
-Confirm the gateway answers on `http://127.0.0.1:24180/healthz` before continuing.
+Confirm the gateway answers on `http://127.0.0.1:24180/healthz` before continuing (on Windows, ensure `agy-byom serve` is running detached in the background if the installer's process exited).
 
 ### Step 5 - Provider, routing, OpenCode (auto)
 

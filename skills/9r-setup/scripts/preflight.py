@@ -8,10 +8,30 @@ import subprocess
 import sys
 import urllib.request
 
+def _resolve_9router_db():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            cand = os.path.join(appdata, "9router", "db", "data.sqlite")
+            if os.path.exists(cand):
+                return cand
+    return os.path.expanduser("~/.9router/db/data.sqlite")
+
+
+def _resolve_byom_cfg():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            cand = os.path.join(appdata, "agy-byom", "config.json")
+            if os.path.exists(cand):
+                return cand
+    return os.path.expanduser("~/.config/agy-byom/config.json")
+
+
 ROUTER = os.environ.get("NINE_ROUTER_URL", "http://127.0.0.1:20128").rstrip("/")
 GATEWAY = os.environ.get("BYOM_URL", "http://127.0.0.1:24180").rstrip("/")
-DB = os.path.expanduser("~/.9router/db/data.sqlite")
-BYOM_CFG = os.path.expanduser("~/.config/agy-byom/config.json")
+DB = _resolve_9router_db()
+BYOM_CFG = _resolve_byom_cfg()
 OC_DIR = os.path.expanduser("~/.config/opencode")
 OC_CFG = os.path.join(OC_DIR, "opencode.jsonc")
 
@@ -104,9 +124,14 @@ def main():
 
     binary = shutil.which("agy-byom")
     if not binary:
-        for cand in ("~/.local/bin/agy-byom", "/usr/local/bin/agy-byom", "~/.agy-byom/bin/agy-byom"):
+        cands = ["~/.local/bin/agy-byom", "/usr/local/bin/agy-byom", "~/.agy-byom/bin/agy-byom"]
+        if os.name == "nt":
+            local_app = os.environ.get("LOCALAPPDATA")
+            if local_app:
+                cands.insert(0, os.path.join(local_app, "agy-byom", "bin", "agy-byom.exe"))
+        for cand in cands:
             p = os.path.expanduser(cand)
-            if os.path.isfile(p) and os.access(p, os.X_OK):
+            if os.path.isfile(p) and (os.name == "nt" or os.access(p, os.X_OK)):
                 binary = p
                 break
 

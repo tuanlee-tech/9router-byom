@@ -13,8 +13,17 @@ import time
 import urllib.request
 import uuid
 
-DB = os.path.expanduser("~/.9router/db/data.sqlite")
-BACKUP_DIR = os.path.expanduser("~/.9router/db/backups")
+def _resolve_9router_paths():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            db = os.path.join(appdata, "9router", "db", "data.sqlite")
+            if os.path.exists(db):
+                return db, os.path.join(appdata, "9router", "db", "backups")
+    return os.path.expanduser("~/.9router/db/data.sqlite"), os.path.expanduser("~/.9router/db/backups")
+
+
+DB, BACKUP_DIR = _resolve_9router_paths()
 ROUTER = os.environ.get("NINE_ROUTER_URL", "http://127.0.0.1:20128").rstrip("/")
 GATEWAY = os.environ.get("BYOM_URL", "http://127.0.0.1:24180").rstrip("/")
 

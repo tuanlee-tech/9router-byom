@@ -11,7 +11,17 @@ import sqlite3
 import sys
 import urllib.request
 
-DB = os.path.expanduser("~/.9router/db/data.sqlite")
+def _resolve_9router_db():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            cand = os.path.join(appdata, "9router", "db", "data.sqlite")
+            if os.path.exists(cand):
+                return cand
+    return os.path.expanduser("~/.9router/db/data.sqlite")
+
+
+DB = _resolve_9router_db()
 ROUTER = os.environ.get("NINE_ROUTER_URL", "http://127.0.0.1:20128").rstrip("/")
 
 # Patterns for non-chat/utility models

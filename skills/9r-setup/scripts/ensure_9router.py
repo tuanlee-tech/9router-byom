@@ -18,9 +18,19 @@ import time
 import urllib.parse
 import urllib.request
 
+def _resolve_9router_db():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            cand = os.path.join(appdata, "9router", "db", "data.sqlite")
+            if os.path.exists(cand):
+                return cand
+    return os.path.expanduser("~/.9router/db/data.sqlite")
+
+
 DEFAULT_ROUTER = os.environ.get("NINE_ROUTER_URL", "http://127.0.0.1:20128").rstrip("/")
 HOME_DIR = os.path.expanduser("~/.9router")
-DB = os.path.join(HOME_DIR, "db", "data.sqlite")
+DB = _resolve_9router_db()
 LOG_FILE = os.path.join(HOME_DIR, "9router.log")
 MIN_NODE_MAJOR = 18
 

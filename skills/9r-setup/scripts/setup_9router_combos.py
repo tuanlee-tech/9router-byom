@@ -15,8 +15,30 @@ import time
 import urllib.request
 import uuid
 
-DB = os.path.expanduser("~/.9router/db/data.sqlite")
-BACKUP_DIR = os.path.expanduser("~/.9router/db/backups")
+def _resolve_9router_paths():
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA")
+        if appdata:
+            db = os.path.join(appdata, "9router", "db", "data.sqlite")
+            if os.path.exists(db):
+                return db, os.path.join(appdata, "9router", "db", "backups")
+    return os.path.expanduser("~/.9router/db/data.sqlite"), os.path.expanduser("~/.9router/db/backups")
+
+
+DB, BACKUP_DIR = _resolve_9router_paths()
+
+DEFAULT_OC_SUGGESTED_MODELS = [
+    "big-pickle",
+    "mimo-v2.6-flash-free",
+    "deepseek-v4.1-flash-free",
+    "iceman-free",
+    "beam-free",
+    "flint-40b-free",
+    "nemotron-3.5-super-vl-free",
+    "nemotron-3.5-lightning-free",
+    "hy4-flash-free",
+    "seaglass-alpha-free",
+]
 
 # 9Router model ID formats: combo rows use provider/model, /v1/models exposes same
 # For nvidia: combo uses "nvidia/nvidia/<id>", /v1/models shows "nvidia/<id>"
@@ -144,6 +166,23 @@ def get_eligible_models(models_data):
     return eligible
 
 
+def ensure_oc_suggested_models(cur):
+    """Ensure the 10 OpenCode Free suggested models are registered in 9Router's kv customModels."""
+    added = []
+    for mid in DEFAULT_OC_SUGGESTED_MODELS:
+        key = f"oc|{mid}|llm"
+        exists = cur.execute("SELECT 1 FROM kv WHERE scope = 'customModels' AND key = ?", (key,)).fetchone()
+        if exists:
+            continue
+        val = json.dumps({"providerAlias": "oc", "id": mid, "name": mid, "type": "llm"})
+        cur.execute(
+            "INSERT OR IGNORE INTO kv(scope, key, value) VALUES('customModels', ?, ?)",
+            (key, val),
+        )
+        added.append(f"oc/{mid}")
+    return added
+
+
 def backup():
     os.makedirs(BACKUP_DIR, exist_ok=True)
     dst = os.path.join(BACKUP_DIR, f"data.sqlite.pre-vibe-setup-{time.strftime('%Y%m%d-%H%M%S')}.bak")
@@ -175,7 +214,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         sys.exit(f"Cannot reach 9Router at {a.router_url}: {type(e).__name__}: {e}")
 
-    live_set = {m["id"] for m in models_data}
+    live_set = {m["id"] for m in models_data} | {f"oc/{m}" for m in DEFAULT_OC_SUGGESTED_MODELS}
     eligible = get_eligible_models(models_data) if not a.no_filter else {"oc": [], "nvidia": [], "openrouter": [], "cf": [], "other": []}
 
     auto_supplemented = {}
@@ -235,6 +274,9 @@ def main():
     con = sqlite3.connect(DB)
     try:
         cur = con.cursor()
+        added_oc = ensure_oc_suggested_models(cur)
+        if added_oc:
+            report["addedOcModels"] = added_oc
         if a.prune_fake_claude:
             q = ",".join("?" * len(FAKE_CLAUDE))
             cur.execute(f"DELETE FROM combos WHERE name IN ({q})", FAKE_CLAUDE)
