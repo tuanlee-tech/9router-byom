@@ -1,14 +1,15 @@
 {
   "name": "tuanlee-9router-byom",
   "displayName": "TuanLee 9Router + BYOM",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "author": "TuanLee",
   "homepage": "https://github.com/tuanlee-tech/9router-byom",
   "repository": "https://github.com/tuanlee-tech/9router-byom",
-  "description": "One-shot 9Router + agy-byom setup with automatic 9Router install/launch, OpenCode Free (zero API keys) by default, and cheat-code slash commands (/9r-setup, /9r-rebuild, /9r-status) to initialize, inspect, and rebuild Vibe combos anytime.",
+  "description": "One-shot 9Router + agy-byom setup with automatic 9Router install/launch, OpenCode Free (zero API keys) by default, and cheat-code slash commands (/9r-setup, /9r-start, /9r-rebuild, /9r-status) to initialize, launch, inspect, and rebuild Vibe combos anytime.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "/9r-setup — Tự cài & khởi chạy 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key)",
+    "/9r-start — Bật 9Router + agy-byom và mở lại Antigravity kèm biến môi trường BYOM (Windows)",
     "/9r-rebuild — Quét model sống và tạo lại 3 combo 9Router",
     "/9r-status — Kiểm tra trạng thái 9Router, agy-byom và 3 combo"
   ]
