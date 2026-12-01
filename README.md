@@ -1,6 +1,6 @@
-# TuanLee 9Router + BYOM (v2.1.0)
+# TuanLee 9Router + BYOM (v2.2.0)
 
-Cài plugin này trên máy mới, chỉ cần **OpenCode Free (0 API key)** là chạy được ngay trong ~2 phút, rồi gõ cheat code **`/9r-setup`** trong Antigravity.
+Cài plugin này trên máy mới, chỉ cần **Node.js 18+ & Python 3**, rồi gõ cheat code **`/9r-setup`** trong Antigravity — agent tự cài & khởi chạy **9Router** với **OpenCode Free (0 API key)**, cài `agy-byom` và tạo đủ 3 combo trong ~2 phút.
 
 Gõ **`/9r`** trong ô chat Antigravity, menu gợi ý sẽ hiện ngay 3 lệnh nhanh (câu tiếng Việt tự nhiên vẫn hoạt động bình thường):
 
@@ -8,7 +8,7 @@ Gõ **`/9r`** trong ô chat Antigravity, menu gợi ý sẽ hiện ngay 3 lệnh
 
 | Lệnh | Công dụng |
 |---|---|
-| `/9r-setup` | Cài toàn bộ 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key) |
+| `/9r-setup` | Tự cài & khởi chạy 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key) |
 | `/9r-rebuild` | Quét model sống & tạo lại 3 combo khi thêm API key mới hoặc OpenCode đổi list model |
 | `/9r-status` | Kiểm tra nhanh trạng thái 9Router, agy-byom & model sống/chết trong 3 combo |
 
@@ -53,7 +53,8 @@ agy-byom (:24180)  ->  3 model combo (vibe-architect / vibe-coder / vibe-fast)
 
 | Việc | Script / Slash Command |
 |---|---|
-| Dò môi trường (9Router, OpenCode Free, agy-byom, OpenCode) | `skills/9r-setup/scripts/preflight.py` (`/9r-setup`, `/9r-status`) |
+| Dò môi trường (Node/npm, 9Router, OpenCode Free, agy-byom, OpenCode) | `skills/9r-setup/scripts/preflight.py` (`/9r-setup`, `/9r-status`) |
+| Tự cài `9router` (nếu thiếu) & khởi chạy nền trên `:20128` | `skills/9r-setup/scripts/ensure_9router.py` (`/9r-setup`) |
 | Tạo/cập nhật 3 combo mặc định từ OpenCode Free (tự lọc model chết & bổ sung) | `skills/9r-setup/scripts/setup_9router_combos.py` (`/9r-setup`) |
 | Cài đặt provider `9router` + routing trong agy-byom, sync sang Antigravity | `skills/9r-setup/scripts/setup_byom_and_opencode.py` (`/9r-setup`) |
 | Ghi/cập nhật `~/.config/opencode/opencode.jsonc` | `skills/9r-setup/scripts/setup_byom_and_opencode.py` (`/9r-setup`) |
@@ -63,13 +64,12 @@ agy-byom (:24180)  ->  3 model combo (vibe-architect / vibe-coder / vibe-fast)
 
 ## Phải làm tay
 
-1. **Cài 9Router** (`npm install -g 9router && 9router`) và mở `http://localhost:20128/`.
-2. Trong **Providers → OpenCode Free**, bấm **Active All** (không cần API key), rồi kiểm tra **Endpoint & Key** có Default Key đang bật.
+1. *(Chỉ khi 9Router mới cài chưa tự bật sẵn OpenCode Free / Default Key)* Agent sẽ tự báo bạn mở `http://localhost:20128/` (9Router đã chạy sẵn), vào **Providers → OpenCode Free** bấm **Active All** và kiểm tra **Endpoint & Key** có Default Key đang bật.
    *(Tuỳ chọn sau này: muốn tăng quota có thể kết nối thêm NVIDIA NIM / OpenRouter / Cloudflare Workers AI bất kỳ lúc nào rồi chạy `/9r-rebuild`).*
-3. **Restart Antigravity** một lần sau khi `/9r-setup` sync xong.
-4. **Settings → Orchestrator Settings → Executor Model → `[9Router] Vibe Coder`**.
+2. **Restart Antigravity** một lần sau khi `/9r-setup` sync xong.
+3. **Settings → Orchestrator Settings → Executor Model → `[9Router] Vibe Coder`**.
 
-Bước 3 và 4 không script được: Executor Model là UI state, không nằm trong file settings nào.
+Bước 2 và 3 không script được: Executor Model là UI state, không nằm trong file settings nào.
 
 ## 3 combo mặc định (OpenCode Free · 0 API Key)
 

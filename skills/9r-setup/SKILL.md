@@ -5,7 +5,7 @@ description: Trigger on /9r-setup or when the user says "setup 9Router", "cài 9
 
 # Setup 9Router + agy-byom (`/9r-setup`)
 
-Automates everything scriptable. By default it uses **OpenCode Free only (zero API keys required)** so new machines are ready in minutes, and you can optionally expand to extra providers anytime later with `/9r-rebuild`. Stops and asks the user for the two steps that cannot be scripted.
+Automates everything scriptable — including **installing and starting 9Router** (`npm install -g 9router` + background launch). By default it uses **OpenCode Free only (zero API keys required)** so new machines are ready in ~2 minutes, and you can optionally expand to extra providers anytime later with `/9r-rebuild`. Only pauses for UI steps that cannot be scripted.
 
 Scripts live next to this file in `scripts/`. All are Python 3 stdlib only. None of them ever prints an API key.
 
@@ -19,22 +19,38 @@ Work through the steps in order. Tell the user what you are doing in their langu
 python3 scripts/preflight.py
 ```
 
-Read the JSON. Note `nineRouter.reachable`, `nineRouter.hasOpencodeFree`, `nineRouter.opencodeModelCount`, `nineRouter.activeProviders`, `nineRouter.hasActiveApiKey`, `agyByom.binaryPath`, `agyByom.gatewayRunning`.
+Read the JSON. Note `node.nodePath`, `node.npmPath`, `nineRouter.binaryPath`, `nineRouter.reachable`, `nineRouter.hasOpencodeFree`, `nineRouter.opencodeModelCount`, `nineRouter.activeProviders`, `nineRouter.hasActiveApiKey`, `agyByom.binaryPath`, `agyByom.gatewayRunning`.
 
-### Step 2 - 9Router + OpenCode Free (manual, only if needed)
+### Step 2 - Install & Start 9Router (auto)
 
-Skip entirely when `nineRouter.reachable` is true AND `nineRouter.hasActiveApiKey` is true AND `nineRouter.hasOpencodeFree` is true.
+Skip if `nineRouter.reachable` is already `true`.
 
-Otherwise **stop and guide the user**. Give them this checklist in their own language:
+Otherwise, install (if `nineRouter.binaryPath` is `null`) and launch 9Router in the background automatically:
 
-1. Install and start 9Router, then open `http://localhost:20128/`:
-   - `npm install -g 9router && 9router`
-   - or Docker per the project README
-2. In **Providers → OpenCode Free**, click **Active All** (zero API keys needed).
-3. Confirm **Endpoint & Key** shows an active Default Key.
-4. *(Optional)* Extra free-tier providers (NVIDIA NIM, OpenRouter, Cloudflare Workers AI, etc.) are **not required** right now. They can add extra keys anytime later and run `/9r-rebuild`.
+```bash
+python3 scripts/ensure_9router.py
+```
 
-Then ask the user to reply when done, and re-run `preflight.py` before continuing.
+`ensure_9router.py`:
+- Verifies Node.js 18+ and `npm` (if missing or too old, stop and guide the user to install Node.js 18+ first).
+- Runs `npm install -g 9router` if the `9router` binary is not installed yet.
+- Starts `9router --no-browser` fully detached in the background (logs in `~/.9router/9router.log`, cross-platform on Linux / macOS / Windows), falling back to plain `9router` if `--no-browser` is rejected.
+- Waits until `http://127.0.0.1:20128/v1/models` responds and returns JSON with `reachable`, `hasOpencodeFree`, `opencodeModelCount`, and `hasActiveApiKey`.
+
+If `ensure_9router.py` fails to install or start (for example, npm permission issue or port conflict), inspect the returned `error` / `logTail`, help resolve it, and retry before continuing.
+
+### Step 2b - Verify OpenCode Free & Default Key (only if still inactive)
+
+Check `hasOpencodeFree` and `hasActiveApiKey` from `ensure_9router.py` (or re-run `python3 scripts/preflight.py`).
+
+- If **both** `hasOpencodeFree` is `true` AND `hasActiveApiKey` is `true`, **skip this step and continue directly to Step 3** (zero manual 9Router setup needed!).
+- Otherwise, **9Router is already running** — stop and give the user a short checklist in their own language:
+  1. Open `http://localhost:20128/` (9Router is already running in the background).
+  2. *(If `hasOpencodeFree` is `false`)* Go to **Providers → OpenCode Free** and click **Active All** (zero API keys needed).
+  3. *(If `hasActiveApiKey` is `false`)* Go to **Endpoint & Key** and ensure **Default Key** is enabled (or create one).
+  4. *(Optional)* Extra free-tier providers (NVIDIA NIM, OpenRouter, Cloudflare Workers AI, etc.) are **not required** right now. They can add extra keys anytime later and run `/9r-rebuild`.
+
+Then ask the user to reply when done, and re-run `python3 scripts/preflight.py` before continuing.
 
 ### Step 3 - Combos (auto)
 

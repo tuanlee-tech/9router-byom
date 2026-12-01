@@ -189,16 +189,16 @@
       </div>
     </div>
 
-    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.1</span></h1>
-    <p class="lead">Chạy ngay với <strong>OpenCode Free (0 API key)</strong> qua gateway cục bộ trong ~2 phút. Cài một lần rồi gõ slash command <code>/9r-setup</code> để agent tự làm phần còn lại, kèm bộ cheat code <code>/9r-*</code> để kiểm tra và rebuild combo bất kỳ lúc nào.</p>
+    <h1>9Router + agy-byom cho Antigravity <span style="font-size:.55em;color:var(--accent2);font-weight:700;vertical-align:middle">v2.2</span></h1>
+    <p class="lead">Chạy ngay với <strong>OpenCode Free (0 API key)</strong> qua gateway cục bộ trong ~2 phút. Cài plugin một lần rồi gõ slash command <code>/9r-setup</code> — agent <strong>tự cài &amp; khởi chạy 9Router</strong>, cài <code>agy-byom</code> và cấu hình đủ 3 combo cho bạn.</p>
 
     <div class="badges">
       <span class="badge hot">Slash /9r-*</span>
+      <span class="badge hot">Auto cài 9Router</span>
       <span class="badge hot">0 API Key mặc định</span>
-      <span class="badge hot">OpenCode Free</span>
+      <span class="badge">OpenCode Free</span>
       <span class="badge">3 Combo Fallback</span>
       <span class="badge">Linux / macOS / Windows</span>
-      <span class="badge">~2&ndash;5 phút</span>
     </div>
   </header>
 
@@ -258,7 +258,8 @@
       <div class="card">
         <h4><span class="dot g"></span> Agent tự làm</h4>
         <ul style="margin:0;padding-left:20px;font-size:14px">
-          <li>Dò môi trường &amp; model sống</li>
+          <li>Dò môi trường (Node/npm, 9Router, model sống)</li>
+          <li><strong>Tự cài 9Router</strong> (nếu thiếu) &amp; khởi chạy nền trên <code>:20128</code></li>
           <li>Tạo 3 combo OpenCode Free (tự lọc model chết)</li>
           <li>Backup SQLite trước khi ghi</li>
           <li>Cài agy-byom nếu thiếu</li>
@@ -270,12 +271,11 @@
       <div class="card">
         <h4><span class="dot o"></span> Bạn làm tay</h4>
         <ul style="margin:0;padding-left:20px;font-size:14px">
-          <li>Cài 9Router</li>
-          <li>Bật OpenCode Free (0 API key)</li>
+          <li>Bật OpenCode Free / Default Key trên UI <em>(chỉ khi agent báo chưa tự bật)</em></li>
           <li>Restart Antigravity 1 lần</li>
           <li>Chọn Executor Model</li>
         </ul>
-        <p class="note" style="margin:10px 0 0;font-size:12.5px">Không cần tạo thêm API key nào khác để bắt đầu. Nếu sau này muốn thêm provider, chỉ cần gắn key rồi bảo agent rebuild combo.</p>
+        <p class="note" style="margin:10px 0 0;font-size:12.5px">Chỉ cần máy có sẵn Node.js 18+ và Python 3 — không cần cài 9Router tay hay tạo API key để bắt đầu. Nếu sau này muốn thêm provider, chỉ cần gắn key rồi gõ <code>/9r-rebuild</code>.</p>
       </div>
     </div>
   </section>
@@ -332,30 +332,35 @@ Expand-Archive -Path .\tuanlee-9router-byom.zip -DestinationPath $dest -Force'>C
   </section>
 
   <section id="s2">
-    <h2><span class="num">2</span> Cài 9Router và bật OpenCode Free (0 API Key)</h2>
-    <p>Chuẩn bị: Node.js 18 trở lên và Python 3. Không cần đăng ký tài khoản ngoài hay lấy API key phức tạp — mặc định chỉ dùng <strong>OpenCode Free</strong> là chạy được ngay.</p>
+    <h2><span class="num">2</span> Để Antigravity tự cài 9Router &amp; setup toàn bộ</h2>
+    <p>Chuẩn bị: máy có <strong>Node.js 18+</strong> và <strong>Python 3</strong>. Không cần gõ lệnh cài 9Router tay hay tạo API key — mở Antigravity, gõ <code>/9r</code> trong ô chat (hoặc bấm Copy bên phải) và gửi lệnh:</p>
 
-    <div class="cmd"><pre><span class="tgs"># cài và chạy 9Router</span>
-npm install -g 9router
-9router</pre><button class="cp" type="button" data-copy="npm install -g 9router
-9router">Copy</button></div>
+    <div class="prompt">/9r-setup<button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
+    <p class="note">Hoặc nói tự nhiên: <code>Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi</code></p>
 
-    <p>Rồi mở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> và vào tab <strong>Providers</strong>.</p>
-
-    <h3>Provider mặc định (bắt buộc)</h3>
-
-    <div class="prov">
-      <div class="ic">OC</div>
-      <div>
-        <div class="nm">OpenCode Free <span class="pill ok">Có sẵn &middot; 0 Key</span></div>
-        <div class="ds">Không cần API key. Mở provider <strong>OpenCode Free</strong> và bấm <strong>Active All</strong> là xong.</div>
-      </div>
-    </div>
+    <p>Agent sẽ tự làm lần lượt:</p>
+    <ol>
+      <li>Dò môi trường bằng <code>preflight.py</code> (Node/npm, 9Router, model sống, agy-byom)</li>
+      <li><strong>Tự cài <code>9router</code></strong> (<code>npm install -g 9router</code> nếu chưa có) và <strong>khởi chạy nền</strong> trên <code>127.0.0.1:20128</code> bằng <code>ensure_9router.py</code></li>
+      <li>Kiểm tra <strong>OpenCode Free</strong> và <strong>Default Key</strong> &mdash; nếu đã tự bật sẵn sẽ đi tiếp luôn; nếu chưa bật sẽ tạm dừng để bạn mở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> bấm <strong>Active All</strong> (0 API key)</li>
+      <li>Tạo hoặc cập nhật 3 combo OpenCode Free, lọc bỏ model đã chết, backup SQLite trước khi ghi</li>
+      <li>Cài <code>agy-byom</code> nếu máy chưa có</li>
+      <li>Ghi provider <code>9router</code>, áp routing, đồng bộ sang Antigravity và ghi <code>~/.config/opencode/opencode.jsonc</code></li>
+      <li>Test cả 3 combo và chạy <code>agy-byom doctor</code></li>
+    </ol>
 
     <details>
-      <summary>Tuỳ chọn: Thêm provider free khác nếu muốn tăng quota (có thể làm sau)</summary>
+      <summary>Tuỳ chọn: Thêm provider free khác nếu muốn tăng quota (hoặc chạy 9Router thủ công)</summary>
       <div class="body">
-        <p style="margin-bottom:10px">Bạn hoàn toàn có thể bỏ qua phần này lúc cài đặt ban đầu. Khi nào dùng nhiều và muốn tăng quota hoặc dự phòng đa nguồn, chỉ cần gắn thêm các key miễn phí dưới đây rồi gõ cheat code <code>/9r-rebuild</code>:</p>
+        <p style="margin-bottom:10px">Bạn hoàn toàn có thể bỏ qua phần này lúc cài đặt ban đầu. Khi nào dùng nhiều và muốn tăng quota hoặc dự phòng đa nguồn, mở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a>, gắn thêm các key miễn phí dưới đây rồi gõ cheat code <code>/9r-rebuild</code>:</p>
+
+        <div class="prov">
+          <div class="ic">OC</div>
+          <div>
+            <div class="nm">OpenCode Free <span class="pill ok">Mặc định &middot; 0 Key</span></div>
+            <div class="ds">Không cần API key. Nếu agent báo chưa bật, mở provider <strong>OpenCode Free</strong> và bấm <strong>Active All</strong>, rồi kiểm tra tab <strong>Endpoint &amp; Key</strong> có <strong>Default Key</strong> đang bật.</div>
+          </div>
+        </div>
 
         <div class="prov">
           <div class="ic">NV</div>
@@ -380,47 +385,24 @@ npm install -g 9router
             <div class="ds">Vào <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">dash.cloudflare.com</a>, tạo API Token có quyền Workers AI, lấy thêm Account ID, dán cả hai vào provider, bấm <strong>Active All</strong>.</div>
           </div>
         </div>
+
+        <p style="margin:12px 0 4px">Nếu muốn tự cài/chạy 9Router thủ công thay vì để agent chạy:</p>
+        <div class="cmd"><pre>npm install -g 9router
+9router</pre><button class="cp" type="button" data-copy="npm install -g 9router
+9router">Copy</button></div>
       </div>
     </details>
-
-    <h3>Kiểm tra lần cuối</h3>
-    <ul>
-      <li>Tab <strong>Endpoint &amp; Key</strong> phải có <strong>Default Key</strong> đang bật. Đây là key mà agy-byom sẽ dùng để gọi 9Router.</li>
-      <li>Provider <strong>OpenCode Free</strong> phải hiển thị các model đang hoạt động (đã bấm <strong>Active All</strong>).</li>
-    </ul>
 
     <div class="callout stop">
       <span class="lbl">Bảo mật</span>
       <p>Nếu sau này bạn có gắn thêm API key, không dán API key vào chat và không gửi cho người khác. Script setup đọc Default Key trực tiếp từ SQLite cục bộ của 9Router trong bộ nhớ và không bao giờ in ra màn hình hay ghi vào log.</p>
     </div>
 
-    <label class="check"><input type="checkbox" data-k="s2"><span>9Router đang chạy, OpenCode Free đã bật Active All, Default Key đang bật</span></label>
+    <label class="check"><input type="checkbox" data-k="s2"><span>Agent đã tự cài &amp; chạy 9Router, sync xong 3 combo không còn lỗi</span></label>
   </section>
 
   <section id="s3">
-    <h2><span class="num">3</span> Để Antigravity tự setup phần còn lại</h2>
-    <p>Mở Antigravity, gõ <code>/9r</code> trong ô chat để chọn nhanh (hoặc bấm Copy bên phải) và gửi lệnh:</p>
-
-    <div class="prompt">/9r-setup<button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
-    <p class="note">Hoặc nói tự nhiên: <code>Setup toàn bộ 9Router + agy-byom cho máy này giúp tôi</code></p>
-
-    <p>Agent sẽ chạy lần lượt:</p>
-    <ol>
-      <li>Dò môi trường bằng <code>preflight.py</code></li>
-      <li>Tạo hoặc cập nhật 3 combo, lọc bỏ model đã chết, backup SQLite trước khi ghi</li>
-      <li>Cài agy-byom nếu máy chưa có</li>
-      <li>Ghi provider <code>9router</code>, áp routing, đồng bộ sang Antigravity</li>
-      <li>Ghi <code>~/.config/opencode/opencode.jsonc</code></li>
-      <li>Test cả 3 combo và chạy <code>agy-byom doctor</code></li>
-    </ol>
-
-    <p class="note">Nếu bước nào cần bạn bấm, agent sẽ dừng lại và chỉ rõ phải làm gì. Không có thao tác nào động vào file cấu hình nội bộ của Antigravity.</p>
-
-    <label class="check"><input type="checkbox" data-k="s3"><span>Agent báo đã sync xong, không còn lỗi</span></label>
-  </section>
-
-  <section id="s4">
-    <h2><span class="num">4</span> Restart và chọn Executor Model</h2>
+    <h2><span class="num">3</span> Restart và chọn Executor Model</h2>
     <p>Sau khi agent báo xong, restart Antigravity một lần rồi làm bước sau. Bước này bắt buộc làm tay.</p>
 
     <div class="callout">
@@ -430,12 +412,12 @@ npm install -g 9router
 
     <p>Vì sao phải làm tay: Executor Model là trạng thái UI, không nằm trong file settings nào trên đĩa nên script không ghi được. Còn Orchestrator giữ nguyên model Gemini gốc, vì agy-byom chỉ gắn model bên ngoài vào danh sách Executor chứ không gắn vào Orchestrator.</p>
 
-    <label class="check"><input type="checkbox" data-k="s4"><span>Đã chọn [9Router] Vibe Coder làm Executor Model</span></label>
+    <label class="check"><input type="checkbox" data-k="s3"><span>Đã chọn [9Router] Vibe Coder làm Executor Model</span></label>
   </section>
 
-  <section id="s5">
-    <h2><span class="num">5</span> Ba combo mặc định (OpenCode Free)</h2>
-    <p>Mặc định v2.0 dùng toàn bộ model miễn phí từ OpenCode Free (không cần API key). Mỗi combo là một chuỗi dự phòng: model đầu chết thì 9Router tự nhảy sang model kế tiếp, nên bạn không phải làm gì.</p>
+  <section id="s4">
+    <h2><span class="num">4</span> Ba combo mặc định (OpenCode Free)</h2>
+    <p>Mặc định dùng toàn bộ model miễn phí từ OpenCode Free (không cần API key). Mỗi combo là một chuỗi dự phòng: model đầu chết thì 9Router tự nhảy sang model kế tiếp, nên bạn không phải làm gì.</p>
 
     <div class="combo">
       <div class="hd"><span class="cn">vibe-architect</span><span class="pill fr">pro</span><span class="role">Suy luận sâu, lên plan, debug khó</span></div>
@@ -474,8 +456,8 @@ npm install -g 9router
     </div>
   </section>
 
-  <section id="s6">
-    <h2><span class="num">6</span> Tái tạo / Cập nhật &amp; Kiểm tra combo bằng Slash Command</h2>
+  <section id="s5">
+    <h2><span class="num">5</span> Tái tạo / Cập nhật &amp; Kiểm tra combo bằng Slash Command</h2>
     <p>Gõ <code>/9r</code> trong ô chat Antigravity để gọi nhanh các cheat code bên dưới. Khi rebuild combo, <strong>không cần restart Antigravity</strong> vì 3 tên combo vẫn giữ nguyên.</p>
 
     <div class="grid2" style="margin-bottom:14px">
@@ -490,7 +472,7 @@ npm install -g 9router
     </div>
 
     <h3>Bộ cheat code <code>/9r-*</code></h3>
-    <div class="prompt"><strong>/9r-setup</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Cài toàn bộ 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key)</span><button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
+    <div class="prompt"><strong>/9r-setup</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Tự cài &amp; khởi chạy 9Router + agy-byom + 3 combo (OpenCode Free, 0 API key)</span><button class="cp" type="button" data-copy="/9r-setup">Copy</button></div>
     <div class="prompt"><strong>/9r-rebuild</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Quét model sống &amp; tạo lại 3 combo (khi thêm key mới hoặc OpenCode đổi list)</span><button class="cp" type="button" data-copy="/9r-rebuild">Copy</button></div>
     <div class="prompt"><strong>/9r-status</strong> &mdash; <span style="font-weight:400;color:var(--fg2)">Kiểm tra nhanh trạng thái 9Router, agy-byom &amp; model sống/chết (read-only)</span><button class="cp" type="button" data-copy="/9r-status">Copy</button></div>
   </section>
@@ -508,7 +490,7 @@ npm install -g 9router
     <details>
       <summary>Combo báo 0 live models hoặc OpenCode vừa đổi danh sách model</summary>
       <div class="body">
-        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không, và trong <strong>OpenCode Free</strong> đã bấm <strong>Active All</strong> chưa. Nếu OpenCode vừa đổi list model free, chỉ cần gõ <code>/9r-rebuild</code> để agent quét lại danh sách mới.</p>
+        <p>Kiểm tra 9Router còn chạy ở <a href="http://localhost:20128/" target="_blank" rel="noopener noreferrer">http://localhost:20128/</a> không (nếu tắt thì gõ <code>/9r-setup</code> hoặc chạy <code>9router</code> để bật lại), và trong <strong>OpenCode Free</strong> đã bấm <strong>Active All</strong> chưa. Nếu OpenCode vừa đổi list model free, chỉ cần gõ <code>/9r-rebuild</code> để agent quét lại danh sách mới.</p>
       </div>
     </details>
 
@@ -529,7 +511,7 @@ npm install -g 9router
     <details>
       <summary>Muốn chuyển toàn bộ sang máy khác</summary>
       <div class="body">
-        <p>Clone repo hoặc copy thư mục <code>~/.gemini/config/plugins/tuanlee-9router-byom</code> sang máy mới, bật 9Router + Active All trên OpenCode Free (không cần API key), restart Antigravity rồi bảo agent chạy lại câu setup. Nếu bạn có thêm key riêng ở các provider khác thì tự gắn lại trên máy mới.</p>
+        <p>Clone repo hoặc copy thư mục <code>~/.gemini/config/plugins/tuanlee-9router-byom</code> sang máy mới, restart Antigravity rồi gõ <code>/9r-setup</code> — agent sẽ tự cài &amp; khởi chạy 9Router, cài <code>agy-byom</code> và tạo đủ 3 combo OpenCode Free. Nếu bạn có thêm key riêng ở các provider khác thì tự gắn lại rồi gõ <code>/9r-rebuild</code>.</p>
       </div>
     </details>
   </section>

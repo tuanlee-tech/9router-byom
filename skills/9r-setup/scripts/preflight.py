@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 import urllib.request
 
@@ -41,6 +42,38 @@ def db_query(sql, args=()):
         return None
 
 
+def find_9router_binary(npm_bin=None):
+    found = shutil.which("9router")
+    if found:
+        return found
+    candidates = []
+    if npm_bin:
+        try:
+            prefix = subprocess.check_output(
+                [npm_bin, "prefix", "-g"], stderr=subprocess.DEVNULL, text=True, timeout=10
+            ).strip()
+            if prefix:
+                if os.name == "nt":
+                    candidates.extend([
+                        os.path.join(prefix, "9router.cmd"),
+                        os.path.join(prefix, "9router.exe"),
+                    ])
+                else:
+                    candidates.append(os.path.join(prefix, "bin", "9router"))
+        except Exception:  # noqa: BLE001
+            pass
+    if os.name != "nt":
+        candidates.extend([
+            os.path.expanduser("~/.npm-global/bin/9router"),
+            "/usr/local/bin/9router",
+            "/opt/homebrew/bin/9router",
+        ])
+    for cand in candidates:
+        if cand and os.path.isfile(cand) and (os.name == "nt" or os.access(cand, os.X_OK)):
+            return cand
+    return None
+
+
 def main():
     models = try_json(f"{ROUTER}/v1/models")
     data = models.get("data", []) if "data" in models else []
@@ -56,6 +89,19 @@ def main():
     key_rows = db_query("SELECT COUNT(*) FROM apiKeys WHERE isActive = 1")
     combos = db_query("SELECT name FROM combos ORDER BY name")
 
+    node_bin = shutil.which("node")
+    npm_bin = shutil.which("npm")
+    node_version = None
+    if node_bin:
+        try:
+            node_version = subprocess.check_output(
+                [node_bin, "--version"], stderr=subprocess.STDOUT, text=True, timeout=5
+            ).strip()
+        except Exception:  # noqa: BLE001
+            pass
+
+    nine_router_bin = find_9router_binary(npm_bin)
+
     binary = shutil.which("agy-byom")
     if not binary:
         for cand in ("~/.local/bin/agy-byom", "/usr/local/bin/agy-byom", "~/.agy-byom/bin/agy-byom"):
@@ -68,7 +114,13 @@ def main():
 
     out = {
         "python": sys.version.split()[0],
+        "node": {
+            "nodePath": node_bin,
+            "nodeVersion": node_version,
+            "npmPath": npm_bin,
+        },
         "nineRouter": {
+            "binaryPath": nine_router_bin,
             "url": ROUTER,
             "reachable": "data" in models,
             "dbExists": os.path.exists(DB),

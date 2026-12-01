@@ -28,11 +28,11 @@ agy-byom doctor
 ```
 
 4. Trình bày báo cáo ngắn gọn theo ngôn ngữ của user gồm:
-   - **9Router**: trạng thái kết nối, số model OpenCode Free (`opencodeModelCount`), danh sách provider đang active, trạng thái Default Key (`hasActiveApiKey`)
+   - **9Router**: trạng thái cài đặt (`binaryPath`), trạng thái kết nối (`reachable`), số model OpenCode Free (`opencodeModelCount`), danh sách provider đang active, trạng thái Default Key (`hasActiveApiKey`)
    - **3 Combo hiện tại**: bảng `vibe-architect`, `vibe-coder`, `vibe-fast` kèm số model `alive` vs `dead` (liệt kê tên model dead nếu có)
    - **agy-byom & OpenCode**: trạng thái gateway, sync với Antigravity (`agy-byom doctor`), và file `~/.config/opencode/opencode.jsonc`
    - **Gợi ý bước tiếp theo**:
-     - Nếu chưa setup hoặc thiếu combo / OpenCode Free chưa bật → gợi ý chạy `/9r-setup`
+     - Nếu 9Router chưa cài/chưa chạy, hoặc thiếu combo / OpenCode Free chưa bật → gợi ý chạy `/9r-setup` (tự cài & khởi chạy 9Router luôn)
      - Nếu có model chết hoặc user mới thêm provider chưa nằm trong combo → gợi ý chạy `/9r-rebuild`
 
 ## Bảo mật & An toàn
