@@ -51,6 +51,7 @@ Dựa vào `eligibleModels`, thiết kế 3 chain mới (mỗi chain ~5–7 mode
 
 **Nguyên tắc khi có nhiều provider (NVIDIA NIM, OpenRouter, Cloudflare, OpenCode Free...):**
 - **Đa dạng hóa provider (xen kẽ nguồn):** Không xếp toàn bộ model từ 1 provider lên đầu. Xen kẽ các provider trong cùng chain để nếu 1 provider bị rate-limit hay downtime, 9Router nhảy ngay sang provider khác.
+- **Loại bỏ model EOL (`410 Gone`) & kiểm tra `reasoning_effort`:** `/v1/models` vẫn có thể liệt kê model đã hết hạn trên upstream (ví dụ `nvidia/deepseek-ai/deepseek-v4-*`, `nvidia/moonshotai/kimi-k2.6` trả về `410 Gone`). Ngoài ra, `vibe-architect` thường nhận `reasoning_effort: high` từ `agy-byom`, trong khi một số model (như `cf/@cf/openai/gpt-oss-120b`, `cf/@cf/qwen/qwen3.8-27b`) chỉ hỗ trợ `xhigh`/`medium`/`low` và sẽ trả về `400`. Luôn test thực tế nếu đổi chuỗi `vibe-architect`.
 - Giữ ID đúng chuẩn SQLite của 9Router (trường `comboId` trong output của `inspect_models.py`, ví dụ `nvidia/nvidia/...` đã được chuẩn hóa sẵn).
 
 ### Bước 3: Chạy `--dry-run`, cho user xem diff và hỏi xác nhận
